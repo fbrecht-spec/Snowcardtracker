@@ -1,4 +1,5 @@
 import { SkiDay, SnowQuality, Weather } from '../types';
+import { formatDecimal } from './format';
 
 export const SNOW_OPTIONS: { value: SnowQuality; label: string; emoji: string }[] = [
   { value: 'pulver', label: 'Pulver', emoji: '❄️' },
@@ -17,12 +18,13 @@ export const WEATHER_OPTIONS: { value: Weather; label: string; emoji: string }[]
 export const snowLabel = (v?: SnowQuality) => SNOW_OPTIONS.find(o => o.value === v);
 export const weatherLabel = (v?: Weather) => WEATHER_OPTIONS.find(o => o.value === v);
 
-/** Kurzzeile für Listen: „☀️ · ❄️ Pulver · ★★★★ · mit Anna, Ben“ */
+/** Kurzzeile für Listen: „☀️ · ❄️ Pulver · 42,5 km · 78 km/h · mit Anna, Ben“ */
 export const dayDetailsLine = (day: SkiDay) =>
   [
     weatherLabel(day.weather)?.emoji,
     snowLabel(day.snow) && `${snowLabel(day.snow)!.emoji} ${snowLabel(day.snow)!.label}`,
-    day.rating && '★'.repeat(day.rating),
+    day.km && `${formatDecimal(day.km)} km`,
+    day.topSpeed && `${formatDecimal(day.topSpeed)} km/h`,
     day.companions?.length && `mit ${day.companions.join(', ')}`,
   ]
     .filter(Boolean)

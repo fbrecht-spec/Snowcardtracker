@@ -33,13 +33,9 @@ export const CompanionsCard: React.FC<{ seasonDays: SkiDay[]; allDays: SkiDay[] 
   );
 };
 
-/** Verteilung von Schnee und Wetter, Ø Bewertung. Erscheint nur, wenn etwas erfasst wurde. */
+/** Verteilung von Schnee und Wetter. Erscheint nur, wenn etwas erfasst wurde. */
 export const ConditionsCard: React.FC<{ days: SkiDay[] }> = ({ days }) => {
-  const rated = days.filter(d => d.rating);
-  const hasAny = days.some(d => d.snow || d.weather) || rated.length > 0;
-  if (!hasAny) return null;
-  const avgRating = rated.length ? rated.reduce((s, d) => s + d.rating!, 0) / rated.length : 0;
-  const best = [...rated].sort((a, b) => b.rating! - a.rating!)[0];
+  if (!days.some(d => d.snow || d.weather)) return null;
 
   const pill = (emoji: string, label: string, count: number) => (
     <div key={label} className={`rounded-[12px] px-3 py-2 text-center ${count ? 'bg-fill/[0.08] dark:bg-fill/[0.2]' : 'opacity-40'}`}>
@@ -50,18 +46,13 @@ export const ConditionsCard: React.FC<{ days: SkiDay[] }> = ({ days }) => {
   );
 
   return (
-    <Card title="Schnee & Wetter" trailing={avgRating > 0 && <span className="text-[13px] text-secondary">Ø {avgRating.toFixed(1).replace('.', ',')} ★</span>}>
+    <Card title="Schnee & Wetter">
       <div className="grid grid-cols-3 gap-2">
         {SNOW_OPTIONS.map(o => pill(o.emoji, o.label, days.filter(d => d.snow === o.value).length))}
       </div>
       <div className="grid grid-cols-5 gap-2 mt-2">
         {WEATHER_OPTIONS.map(o => pill(o.emoji, o.label, days.filter(d => d.weather === o.value).length))}
       </div>
-      {best && best.rating === 5 && (
-        <p className="text-[13px] text-secondary mt-3">
-          {rated.filter(d => d.rating === 5).length}× fünf Sterne – dein Winter kann sich sehen lassen.
-        </p>
-      )}
     </Card>
   );
 };

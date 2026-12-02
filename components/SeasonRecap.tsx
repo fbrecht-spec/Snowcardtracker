@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CalendarDays, Gift, Loader2, Mountain, Share, Snowflake, Star, TrendingUp, Users, X, Zap } from 'lucide-react';
+import { CalendarDays, Gift, Loader2, Mountain, Share, Snowflake, TrendingUp, Users, X, Zap } from 'lucide-react';
 import { RecapData, createRecapImage, recapQuote } from '../lib/recapImage';
 import { shareOrDownload } from '../lib/backup';
 import { formatEuro, shortSeasonLabel } from '../lib/format';
@@ -50,7 +50,6 @@ export const SeasonRecap: React.FC<SeasonRecapProps> = ({ open, data, onClose, o
     data.favorite && { icon: Mountain, label: 'Lieblingsgebiet', value: data.favorite.name, extra: `${data.favorite.count} Besuche` },
     data.buddy && { icon: Users, label: 'Ski-Buddy', value: data.buddy.name, extra: `${data.buddy.count} gemeinsame Tage` },
     data.powderDays > 0 && { icon: Snowflake, label: 'Pulvertage', value: String(data.powderDays), extra: 'Tage im Pulverschnee' },
-    data.avgRating > 0 && { icon: Star, label: 'Ø Bewertung', value: `${data.avgRating.toFixed(1).replace('.', ',')} ★`, extra: 'von 5 Sternen' },
   ].filter(Boolean) as { icon: typeof Mountain; label: string; value: string; extra: string }[];
 
   return (

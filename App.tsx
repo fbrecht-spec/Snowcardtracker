@@ -72,14 +72,12 @@ const App: React.FC = () => {
     const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
     const topDay = top && seasonDays.find(d => d.resortId === top[0]);
     const [buddy] = companionRanking(seasonDays);
-    const rated = seasonDays.filter(d => d.rating);
     return {
       seasonLabel: app.currentSeasonLabel,
       stats: app.seasonStats,
       favorite: topDay ? { name: app.resortNameOf(topDay), count: top[1] } : undefined,
       buddy: buddy ? { name: buddy[0], count: buddy[1] } : undefined,
       powderDays: seasonDays.filter(d => d.snow === 'pulver').length,
-      avgRating: rated.length ? rated.reduce((s, d) => s + d.rating!, 0) / rated.length : 0,
     };
   }, [app]);
 
@@ -87,7 +85,7 @@ const App: React.FC = () => {
     overview: <OverviewView app={app} onAddDay={openAddDay} onEditDay={openEditDay} onShowLogbook={() => setTab('logbook')} onBackup={backup} weather={weather} onShowResorts={() => setTab('resorts')} />,
     logbook: <LogbookView app={app} onAddDay={openAddDay} onEditDay={openEditDay} onDeleteDay={deleteDay} />,
     resorts: <ResortsView app={app} weather={weather} onOpenResort={resort => setResortSheet({ open: true, resort })} />,
-    stats: <StatsView app={app} onShowRecap={() => setShowRecap(true)} />,
+    stats: <StatsView app={app} onShowRecap={() => setShowRecap(true)} onOpenDay={openEditDay} />,
     settings: <SettingsView app={app} notify={notify} />,
   };
 

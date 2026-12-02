@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Plus, Star, X } from 'lucide-react';
-import { ListGroup } from './ui/List';
+import React, { useEffect, useState } from 'react';
+import { Plus, X } from 'lucide-react';
+import { ListGroup, ListRow } from './ui/List';
 import { DayDetails } from '../lib/useSnowcard';
 import { SNOW_OPTIONS, WEATHER_OPTIONS } from '../lib/dayMeta';
 import { haptic } from '../lib/feedback';
@@ -11,12 +11,63 @@ interface DayDetailsEditorProps {
   suggestions: string[]; // bekannte Begleiter
 }
 
+/** „12,5“ oder „12.5“ → 12.5; leer, ungültig, ≤ 0 oder über dem Maximum → undefined. Eine Nachkommastelle. */
+const parseNumber = (text: string, max: number): number | undefined => {
+  const n = Number(text.trim().replace(',', '.'));
+  return Number.isFinite(n) && n > 0 && n <= max ? Math.round(n * 10) / 10 : undefined;
+};
+const numberText = (n?: number) => (n === undefined ? '' : String(n).replace('.', ','));
+
+interface NumberRowProps {
+  title: string;
+  unit: string;
+  max: number;
+  value?: number;
+  onChange: (value?: number) => void;
+}
+
+/** Zahlenfeld mit Dezimalkomma. Hält den Tipptext getrennt, damit „12,“ beim Tippen stehen bleibt. */
+const NumberRow: React.FC<NumberRowProps> = ({ title, unit, max, value, onChange }) => {
+  const [text, setText] = useState(numberText(value));
+  // Von außen geänderter Wert (z. B. beim Öffnen eines anderen Skitags) überschreibt den Text
+  useEffect(() => {
+    if (parseNumber(text, max) !== value) setText(numberText(value));
+  }, [value]);
+  const invalid = text.trim() !== '' && parseNumber(text, max) === undefined;
+
+  return (
+    <ListRow
+      title={title}
+      stretchTrailing
+      trailing={
+        <span className="flex items-center gap-2">
+          <input
+            type="text"
+            inputMode="decimal"
+            value={text}
+            onChange={e => {
+              const next = e.target.value.replace(/[^0-9.,]/g, '');
+              setText(next);
+              onChange(parseNumber(next, max));
+            }}
+            placeholder="–"
+            aria-label={`${title} in ${unit}`}
+            aria-invalid={invalid}
+            className={`w-24 text-right bg-fill/[0.12] dark:bg-fill/[0.24] rounded-md px-2 py-1 text-[17px] outline-none tabular-nums placeholder:text-tertiary ${invalid ? 'text-danger' : 'text-label'}`}
+          />
+          <span className="w-10 text-[15px] text-secondary">{unit}</span>
+        </span>
+      }
+    />
+  );
+};
+
 const chip = (active: boolean) =>
   `h-9 px-3 rounded-full text-[15px] flex items-center gap-1.5 transition-colors active:scale-95 ${
     active ? 'bg-accent text-on-accent' : 'bg-fill/[0.12] dark:bg-fill/[0.24] text-label'
   }`;
 
-/** Schnee, Wetter, Bewertung, Begleiter und Notiz – alles optional, nochmal tippen hebt die Auswahl auf. */
+/** Schnee, Wetter, Fahrdaten, Begleiter und Notiz – alles optional, nochmal tippen hebt die Auswahl auf. */
 export const DayDetailsEditor: React.FC<DayDetailsEditorProps> = ({ value, onChange, suggestions }) => {
   const [name, setName] = useState('');
   const set = (patch: Partial<DayDetails>) => {
@@ -62,19 +113,9 @@ export const DayDetailsEditor: React.FC<DayDetailsEditorProps> = ({ value, onCha
         </div>
       </ListGroup>
 
-      <ListGroup header="Bewertung">
-        <div className="px-3 py-2 flex gap-1">
-          {[1, 2, 3, 4, 5].map(n => (
-            <button
-              key={n}
-              onClick={() => set({ rating: value.rating === n ? undefined : n })}
-              aria-label={`${n} Sterne`}
-              className="w-11 h-11 flex items-center justify-center active:scale-90 transition-transform"
-            >
-              <Star size={28} className={n <= (value.rating ?? 0) ? 'text-warning fill-warning' : 'text-tertiary'} />
-            </button>
-          ))}
-        </div>
+      <ListGroup header="Fahrdaten" footer="Optional, zum Beispiel aus deiner Tracking-App. Dezimalzahlen mit Komma.">
+        <NumberRow title="Höchstgeschwindigkeit" unit="km/h" max={200} value={value.topSpeed} onChange={topSpeed => onChange({ ...value, topSpeed })} />
+        <NumberRow title="Gefahrene Kilometer" unit="km" max={500} value={value.km} onChange={km => onChange({ ...value, km })} />
       </ListGroup>
 
       <ListGroup header="Unterwegs mit">

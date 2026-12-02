@@ -7,7 +7,6 @@ export interface RecapData {
   favorite?: { name: string; count: number };
   buddy?: { name: string; count: number };
   powderDays: number;
-  avgRating: number;
 }
 
 export const recapQuote = ({ stats }: RecapData) =>
@@ -119,7 +118,6 @@ export const createRecapImage = async (data: RecapData): Promise<File> => {
     data.favorite && ['🏔️', 'Lieblingsgebiet', `${data.favorite.name} · ${data.favorite.count}×`],
     data.buddy && ['🤝', 'Ski-Buddy', `${data.buddy.name} · ${data.buddy.count}×`],
     data.powderDays > 0 && ['❄️', 'Pulvertage', String(data.powderDays)],
-    data.avgRating > 0 && ['⭐', 'Ø Bewertung', `${data.avgRating.toFixed(1).replace('.', ',')} von 5`],
   ].filter(Boolean).slice(0, 3) as string[][];
   let hy = ty + 2 * (th + gap) + 10;
   highlights.forEach(([emoji, label, value]) => {

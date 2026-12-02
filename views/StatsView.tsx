@@ -5,17 +5,20 @@ import { Card, EmptyState } from '../components/ui/Feedback';
 import { BreakEvenChart, MonthlyChart, RankingBars, SeasonComparison, SeasonSummary } from '../components/Charts';
 import { AwardsGrid } from '../components/AwardsGrid';
 import { CompanionsCard, ConditionsCard } from '../components/DayInsights';
+import { SeasonBestsCard } from '../components/SeasonBestsCard';
 import { SeasonCalendar } from '../components/SeasonCalendar';
 import { Snowcard } from '../lib/useSnowcard';
+import { SkiDay } from '../types';
 import { computeAwards, computeSeasonStats } from '../lib/stats';
 import { shortSeasonLabel } from '../lib/format';
 
 interface StatsViewProps {
   app: Snowcard;
   onShowRecap: () => void;
+  onOpenDay: (day: SkiDay) => void;
 }
 
-export const StatsView: React.FC<StatsViewProps> = ({ app, onShowRecap }) => {
+export const StatsView: React.FC<StatsViewProps> = ({ app, onShowRecap, onOpenDay }) => {
   const { seasonDays, seasonStats, state, currentSeasonLabel } = app;
 
   const ranking = useMemo(() => {
@@ -65,6 +68,8 @@ export const StatsView: React.FC<StatsViewProps> = ({ app, onShowRecap }) => {
           <Card title="Amortisation" trailing={<span className="text-[13px] text-secondary">Antippen für Details</span>}>
             <BreakEvenChart days={seasonDays} tiers={state.settings.snowcardTiers} activeTier={state.settings.activeTier} resortNameOf={app.resortNameOf} />
           </Card>
+
+          <SeasonBestsCard days={seasonDays} resortNameOf={app.resortNameOf} onOpenDay={onOpenDay} />
 
           <Card title="Saisonkalender">
             <SeasonCalendar days={seasonDays} seasonLabel={currentSeasonLabel} resortNameOf={app.resortNameOf} />

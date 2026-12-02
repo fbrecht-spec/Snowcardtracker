@@ -8,7 +8,7 @@ import { formatDate } from './format';
 import { exportBackup } from './backup';
 
 /** Optionale Angaben zu einem Skitag */
-export type DayDetails = Pick<SkiDay, 'snow' | 'weather' | 'rating' | 'companions' | 'note'>;
+export type DayDetails = Pick<SkiDay, 'snow' | 'weather' | 'topSpeed' | 'km' | 'companions' | 'note'>;
 
 export interface DayInput extends DayDetails {
   id?: string;
@@ -19,11 +19,12 @@ export interface DayInput extends DayDetails {
 
 /** Setzt die Detailfelder; leere Werte werden entfernt statt als undefined gespeichert. */
 const withDetails = (day: SkiDay, d: DayDetails): SkiDay => {
-  const { snow, weather, rating, companions, note, ...base } = day;
+  const { snow, weather, topSpeed, km, companions, note, ...base } = day;
   const next: SkiDay = { ...base };
   if (d.snow) next.snow = d.snow;
   if (d.weather) next.weather = d.weather;
-  if (d.rating) next.rating = d.rating;
+  if (d.topSpeed) next.topSpeed = d.topSpeed;
+  if (d.km) next.km = d.km;
   if (d.companions?.length) next.companions = d.companions;
   if (d.note?.trim()) next.note = d.note.trim();
   return next;

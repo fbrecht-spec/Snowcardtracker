@@ -21,5 +21,8 @@ export const formatMonthYear = (dateStr: string) => formatDate(dateStr, { month:
 /** „2026/2027“ → „2026/27“ */
 export const shortSeasonLabel = (label: string) => label.replace(/\/(\d{2})(\d{2})$/, '/$2');
 
+/** Dezimalzahl mit deutschem Komma, höchstens eine Nachkommastelle: 12,4 */
+export const formatDecimal = (value: number) => value.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+
 /** Einzelpreis: ganze Euro ohne Cent (76 €), sonst mit Cent (72,50 €) */
 export const formatPrice = (value: number) => formatEuro(value, !Number.isInteger(value));

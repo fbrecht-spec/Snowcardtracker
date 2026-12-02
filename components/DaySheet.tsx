@@ -31,7 +31,7 @@ export const DaySheet: React.FC<DaySheetProps> = ({ open, day, app, onClose, onS
     if (day) {
       setDate(day.date);
       setResortId(day.resortId);
-      setDetails({ snow: day.snow, weather: day.weather, rating: day.rating, companions: day.companions, note: day.note });
+      setDetails({ snow: day.snow, weather: day.weather, topSpeed: day.topSpeed, km: day.km, companions: day.companions, note: day.note });
     } else {
       const last = [...state.skiDays].sort((a, b) => b.date.localeCompare(a.date))[0];
       const lastValid = last && sortedResorts.some(r => r.id === last.resortId) ? last.resortId : undefined;

@@ -54,7 +54,9 @@ const normalizeSkiDay = (raw: unknown): SkiDay | null => {
   if (SNOW.includes(raw.snow)) day.snow = raw.snow;
   else if (raw.snow === 'firn') day.snow = 'normal'; // früherer Name
   if (WEATHER.includes(raw.weather)) day.weather = raw.weather;
-  if (isNumber(raw.rating) && raw.rating >= 1 && raw.rating <= 5) day.rating = Math.round(raw.rating);
+  // Alte Sterne-Bewertungen (rating) werden beim Laden bewusst verworfen.
+  if (isNumber(raw.topSpeed) && raw.topSpeed > 0) day.topSpeed = raw.topSpeed;
+  if (isNumber(raw.km) && raw.km > 0) day.km = raw.km;
   if (Array.isArray(raw.companions)) {
     const names = raw.companions.filter((n: unknown): n is string => typeof n === 'string' && n.trim() !== '').map((n: string) => n.trim());
     if (names.length) day.companions = names;

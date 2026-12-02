@@ -19,7 +19,8 @@ export interface SkiDay {
   resortName?: string; // Sicherung des Namens, falls das Gebiet gelöscht wird
   snow?: SnowQuality;
   weather?: Weather;
-  rating?: number;        // 1–5 Sterne
+  topSpeed?: number;      // Höchstgeschwindigkeit in km/h
+  km?: number;            // gefahrene Kilometer
   companions?: string[];  // mit wem unterwegs
   note?: string;
 }

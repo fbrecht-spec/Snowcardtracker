@@ -39,6 +39,21 @@ export const computeSeasonStats = (days: SkiDay[], snowcardPrice: number): Seaso
   };
 };
 
+export interface SeasonBests {
+  topSpeed?: SkiDay; // Skitag mit der höchsten Geschwindigkeit
+  km?: SkiDay;       // Skitag mit den meisten Kilometern
+}
+
+/** Bestwerte der übergebenen Tage. Bei Gleichstand gewinnt der frühere Tag. */
+export const computeSeasonBests = (days: SkiDay[]): SeasonBests => {
+  const bests: SeasonBests = {};
+  sortByDate(days).forEach(d => {
+    if (d.topSpeed && (!bests.topSpeed || d.topSpeed > bests.topSpeed.topSpeed!)) bests.topSpeed = d;
+    if (d.km && (!bests.km || d.km > bests.km.km!)) bests.km = d;
+  });
+  return bests;
+};
+
 /** Geschätzte Skitage bis zum Break-even, auf Basis des Ø Tagespreises (Fallback: Ø Gebietspreis). */
 export const estimateDaysToBreakEven = (stats: SeasonStats, resorts: Resort[]) => {
   if (stats.net >= 0) return 0;
