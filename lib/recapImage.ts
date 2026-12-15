@@ -55,10 +55,10 @@ export const createRecapImage = async (data: RecapData): Promise<File> => {
   const { stats } = data;
 
   // Hintergrund
-  const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#1e1b4b');
-  bg.addColorStop(0.5, '#1d4ed8');
-  bg.addColorStop(1, '#0891b2');
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0B2236');
+  bg.addColorStop(0.5, '#12304A');
+  bg.addColorStop(1, '#2A5676');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
   const glow = ctx.createRadialGradient(W * 0.85, 160, 0, W * 0.85, 160, 600);

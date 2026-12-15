@@ -65,7 +65,7 @@ export const ResortsView: React.FC<ResortsViewProps> = ({ app, weather, onOpenRe
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               onClick={() => onOpenResort(selected)}
-              className="mt-3 w-full bg-card rounded-[14px] p-4 flex items-center gap-3 text-left pressable"
+              className="mt-3 w-full bg-card rounded-[20px] p-4 flex items-center gap-3 text-left pressable"
             >
               <div className="flex-1 min-w-0">
                 <div className="text-[17px] font-semibold truncate flex items-center gap-1.5">
@@ -85,7 +85,7 @@ export const ResortsView: React.FC<ResortsViewProps> = ({ app, weather, onOpenRe
       </section>
 
       <div className="space-y-3">
-        <label className="flex items-center gap-2 h-9 px-2.5 rounded-[10px] bg-fill/[0.12] dark:bg-fill/[0.24] text-secondary">
+        <label className="flex items-center gap-2 h-11 px-3.5 rounded-[14px] bg-fill/[0.12] dark:bg-fill/[0.24] text-secondary">
           <Search size={17} />
           <input
             value={query}

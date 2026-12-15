@@ -53,7 +53,7 @@ const NumberRow: React.FC<NumberRowProps> = ({ title, unit, max, value, onChange
             placeholder="–"
             aria-label={`${title} in ${unit}`}
             aria-invalid={invalid}
-            className={`w-24 text-right bg-fill/[0.12] dark:bg-fill/[0.24] rounded-md px-2 py-1 text-[17px] outline-none tabular-nums placeholder:text-tertiary ${invalid ? 'text-danger' : 'text-label'}`}
+            className={`w-16 text-right bg-fill/[0.12] dark:bg-fill/[0.24] rounded-md px-2 py-1 text-[17px] outline-none tabular-nums placeholder:text-tertiary ${invalid ? 'text-danger' : 'text-label'}`}
           />
           <span className="w-10 text-[15px] text-secondary">{unit}</span>
         </span>
@@ -102,7 +102,7 @@ export const DayDetailsEditor: React.FC<DayDetailsEditorProps> = ({ value, onCha
               onClick={() => set({ weather: value.weather === o.value ? undefined : o.value })}
               aria-pressed={value.weather === o.value}
               aria-label={o.label}
-              className={`h-14 rounded-[12px] flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-95 ${
+              className={`h-14 rounded-[14px] flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-95 ${
                 value.weather === o.value ? 'bg-accent/15 ring-2 ring-accent' : 'bg-fill/[0.08] dark:bg-fill/[0.2]'
               }`}
             >
@@ -114,8 +114,8 @@ export const DayDetailsEditor: React.FC<DayDetailsEditorProps> = ({ value, onCha
       </ListGroup>
 
       <ListGroup header="Fahrdaten" footer="Optional, zum Beispiel aus deiner Tracking-App. Dezimalzahlen mit Komma.">
-        <NumberRow title="Höchstgeschwindigkeit" unit="km/h" max={200} value={value.topSpeed} onChange={topSpeed => onChange({ ...value, topSpeed })} />
         <NumberRow title="Gefahrene Kilometer" unit="km" max={500} value={value.km} onChange={km => onChange({ ...value, km })} />
+        <NumberRow title="Höchstgeschwindigkeit" unit="km/h" max={200} value={value.topSpeed} onChange={topSpeed => onChange({ ...value, topSpeed })} />
       </ListGroup>
 
       <ListGroup header="Unterwegs mit">

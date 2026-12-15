@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { SkiDay } from '../types';
 import { todayLocal } from '../lib/dateUtils';
 import { formatDayLong } from '../lib/format';
-import { dayDetailsLine } from '../lib/dayMeta';
+import { dayDetailsLine, sportText } from '../lib/dayMeta';
 import { haptic } from '../lib/feedback';
 
 interface SeasonCalendarProps {
@@ -100,7 +100,7 @@ export const SeasonCalendar: React.FC<SeasonCalendarProps> = ({ days, seasonLabe
             selectedDays.map(d => (
               <div key={d.id}>
                 <span className="font-semibold">{formatDayLong(d.date)} · {resortNameOf(d)}</span>
-                {dayDetailsLine(d) && <span className="text-secondary"> · {dayDetailsLine(d)}</span>}
+                <span className="text-secondary"> · {[sportText(d.sport), dayDetailsLine(d)].filter(Boolean).join(' · ')}</span>
               </div>
             ))
           ) : (

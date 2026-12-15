@@ -1,5 +1,10 @@
-import { SkiDay, SnowQuality, Weather } from '../types';
+import { SkiDay, SnowQuality, Sport, Weather } from '../types';
 import { formatDecimal } from './format';
+
+export const SPORT_OPTIONS: { value: Sport; label: string; emoji: string }[] = [
+  { value: 'ski', label: 'Ski', emoji: '🎿' },
+  { value: 'snowboard', label: 'Snowboard', emoji: '🏂' },
+];
 
 export const SNOW_OPTIONS: { value: SnowQuality; label: string; emoji: string }[] = [
   { value: 'pulver', label: 'Pulver', emoji: '❄️' },
@@ -15,6 +20,11 @@ export const WEATHER_OPTIONS: { value: Weather; label: string; emoji: string }[]
   { value: 'nebel', label: 'Nebel', emoji: '🌫️' },
 ];
 
+/** „🎿 Ski“ bzw. „🏂 Snowboard“ */
+export const sportText = (v: Sport) => {
+  const o = SPORT_OPTIONS.find(s => s.value === v)!;
+  return `${o.emoji} ${o.label}`;
+};
 export const snowLabel = (v?: SnowQuality) => SNOW_OPTIONS.find(o => o.value === v);
 export const weatherLabel = (v?: Weather) => WEATHER_OPTIONS.find(o => o.value === v);
 

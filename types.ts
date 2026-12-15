@@ -11,11 +11,14 @@ export interface Resort {
 export type SnowQuality = 'pulver' | 'normal' | 'eis';
 export type Weather = 'sonne' | 'wolkig' | 'bedeckt' | 'schnee' | 'nebel';
 
+export type Sport = 'ski' | 'snowboard';
+
 export interface SkiDay {
   id: string;
   date: string;
   resortId: string;
   priceAtTime: number;
+  sport: Sport;
   resortName?: string; // Sicherung des Namens, falls das Gebiet gelöscht wird
   snow?: SnowQuality;
   weather?: Weather;

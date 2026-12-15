@@ -44,7 +44,7 @@ export const Sheet: React.FC<SheetProps> = ({ open, onClose, title, cancel, conf
             onClick={onClose}
           />
           <motion.div
-            className="relative w-full max-w-lg max-h-[92dvh] flex flex-col bg-bg rounded-t-[14px] shadow-2xl"
+            className="relative w-full max-w-lg max-h-[92dvh] flex flex-col bg-bg rounded-t-[28px] shadow-2xl"
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}

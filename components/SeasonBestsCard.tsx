@@ -2,6 +2,7 @@ import React from 'react';
 import { Gauge, LucideIcon, Route } from 'lucide-react';
 import { Card } from './ui/Feedback';
 import { SkiDay } from '../types';
+import { SPORT_OPTIONS, sportText } from '../lib/dayMeta';
 import { computeSeasonBests } from '../lib/stats';
 import { formatDayLong, formatDecimal } from '../lib/format';
 import { haptic } from '../lib/feedback';
@@ -37,7 +38,7 @@ const Tile: React.FC<TileProps> = ({ icon: Icon, label, value, unit, day, resort
       </div>
     </>
   );
-  const base = 'rounded-[12px] px-3 py-3 text-left bg-fill/[0.08] dark:bg-fill/[0.2] min-w-0';
+  const base = 'rounded-[14px] px-3 py-3 text-left bg-fill/[0.08] dark:bg-fill/[0.2] min-w-0';
   return day ? (
     <button
       onClick={() => {
@@ -54,34 +55,44 @@ const Tile: React.FC<TileProps> = ({ icon: Icon, label, value, unit, day, resort
   );
 };
 
-/** Höchste Geschwindigkeit und längster Skitag (km) der Saison. Antippen öffnet den Skitag. */
+/** Meiste Kilometer und höchste Geschwindigkeit der Saison, getrennt nach Ski und Snowboard. Antippen öffnet den Skitag. */
 export const SeasonBestsCard: React.FC<SeasonBestsCardProps> = ({ days, resortNameOf, onOpenDay }) => {
-  const bests = computeSeasonBests(days);
-  const hasAny = bests.topSpeed || bests.km;
+  const groups = SPORT_OPTIONS
+    .map(o => ({ sport: o.value, days: days.filter(d => d.sport === o.value) }))
+    .filter(g => g.days.length > 0)
+    .map(g => ({ sport: g.sport, bests: computeSeasonBests(g.days) }));
+  const hasAny = groups.some(g => g.bests.topSpeed || g.bests.km);
 
   return (
-    <Card title="Bestwerte der Saison" trailing={hasAny && <span className="text-[13px] text-secondary">Antippen für den Skitag</span>}>
-      <div className="grid grid-cols-2 gap-2">
-        <Tile
-          icon={Gauge}
-          label="Höchstgeschwindigkeit"
-          value={bests.topSpeed ? formatDecimal(bests.topSpeed.topSpeed!) : undefined}
-          unit="km/h"
-          day={bests.topSpeed}
-          resortNameOf={resortNameOf}
-          onOpenDay={onOpenDay}
-        />
-        <Tile
-          icon={Route}
-          label="Meiste Kilometer"
-          value={bests.km ? formatDecimal(bests.km.km!) : undefined}
-          unit="km"
-          day={bests.km}
-          resortNameOf={resortNameOf}
-          onOpenDay={onOpenDay}
-        />
+    <Card title="Bestwerte" trailing={hasAny && <span className="text-[13px] text-secondary">Antippen für den Skitag</span>}>
+      <div className="space-y-4">
+        {groups.map(({ sport, bests }) => (
+          <div key={sport}>
+            {groups.length > 1 && <div className="text-[13px] font-semibold mb-1.5">{sportText(sport)}</div>}
+            <div className="grid grid-cols-2 gap-2">
+              <Tile
+                icon={Route}
+                label="Meiste Kilometer"
+                value={bests.km ? formatDecimal(bests.km.km!) : undefined}
+                unit="km"
+                day={bests.km}
+                resortNameOf={resortNameOf}
+                onOpenDay={onOpenDay}
+              />
+              <Tile
+                icon={Gauge}
+                label="Höchsttempo"
+                value={bests.topSpeed ? formatDecimal(bests.topSpeed.topSpeed!) : undefined}
+                unit="km/h"
+                day={bests.topSpeed}
+                resortNameOf={resortNameOf}
+                onOpenDay={onOpenDay}
+              />
+            </div>
+          </div>
+        ))}
       </div>
-      {!hasAny && <p className="text-[13px] text-secondary mt-3">Trag beim Skitag Höchstgeschwindigkeit und gefahrene Kilometer ein – hier siehst du dann deine Bestwerte.</p>}
+      {!hasAny && <p className="text-[13px] text-secondary mt-3">Trag beim Skitag gefahrene Kilometer und Höchstgeschwindigkeit ein – hier siehst du dann deine Bestwerte.</p>}
     </Card>
   );
 };

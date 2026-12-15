@@ -10,15 +10,15 @@ interface ListGroupProps {
 /** iOS „Inset Grouped“-Liste. */
 export const ListGroup: React.FC<ListGroupProps> = ({ header, footer, children }) => (
   <section>
-    {header && <h3 className="px-4 pb-1.5 text-[13px] uppercase tracking-[0.02em] text-secondary">{header}</h3>}
-    <div className="bg-card rounded-[10px] overflow-hidden">{children}</div>
+    {header && <h3 className="px-4 pb-2 text-[15px] font-semibold">{header}</h3>}
+    <div className="bg-card rounded-[20px] overflow-hidden">{children}</div>
     {footer && <p className="px-4 pt-1.5 text-[13px] leading-snug text-secondary">{footer}</p>}
   </section>
 );
 
 /** Farbiges Symbol-Quadrat wie in den iOS-Einstellungen. */
 export const IconBadge: React.FC<{ icon: LucideIcon; className: string; size?: number }> = ({ icon: Icon, className, size = 29 }) => (
-  <span className={`shrink-0 rounded-[7px] text-on-accent flex items-center justify-center ${className}`} style={{ width: size, height: size }}>
+  <span className={`shrink-0 rounded-[9px] text-on-accent flex items-center justify-center ${className}`} style={{ width: size, height: size }}>
     <Icon size={size * 0.6} strokeWidth={2.2} />
   </span>
 );

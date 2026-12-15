@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AppState, ArchivedSeason, Resort, SkiDay, SnowcardTierKey } from '../types';
+import { AppState, ArchivedSeason, Resort, SkiDay, SnowcardTierKey, Sport } from '../types';
 import { createId } from './id';
 import { loadState, saveState } from './storage';
 import { getSeasonLabel, todayLocal } from './dateUtils';
@@ -14,6 +14,7 @@ export interface DayInput extends DayDetails {
   id?: string;
   date: string;
   resortId: string;
+  sport: Sport;
   applyCurrentPrice: boolean;
 }
 
@@ -120,11 +121,12 @@ export const useSnowcard = () => {
         ...existing,
         date: input.date,
         resortId: input.resortId,
+        sport: input.sport,
         priceAtTime: input.applyCurrentPrice && resort ? resort.dailyPrice : existing.priceAtTime,
       };
       if (resort) delete day.resortName;
     } else {
-      day = { id: createId(), date: input.date, resortId: input.resortId, priceAtTime: resort!.dailyPrice };
+      day = { id: createId(), date: input.date, resortId: input.resortId, sport: input.sport, priceAtTime: resort!.dailyPrice };
     }
     day = withDetails(day, input);
     const nextDays = existing ? skiDays.map(d => (d.id === day.id ? day : d)) : [...skiDays, day];

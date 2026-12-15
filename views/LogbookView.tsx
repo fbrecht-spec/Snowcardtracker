@@ -124,7 +124,7 @@ const ArchivedSeasonSheet: React.FC<{ season: ArchivedSeason | null; app: Snowca
               ['Gesamtwert', formatEuro(stats.totalValue)],
               [stats.net >= 0 ? 'Ersparnis' : 'Verlust', formatSignedEuro(stats.net)],
             ].map(([label, value]) => (
-              <div key={label} className="bg-card rounded-[14px] p-4">
+              <div key={label} className="bg-card rounded-[20px] p-4">
                 <div className="text-[13px] text-secondary">{label}</div>
                 <div className="text-[24px] font-bold tabular-nums">{value}</div>
               </div>

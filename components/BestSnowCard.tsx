@@ -87,7 +87,7 @@ export const BestSnowTeaser: React.FC<{ weather: WeatherInfo; resorts: Resort[];
   const resort = best && resorts.find(r => r.id === best.resortId);
   if (!best || !resort || snowScore(best) === 0) return null;
   return (
-    <button onClick={onClick} className="w-full bg-card rounded-[14px] p-4 flex items-center gap-3 text-left pressable">
+    <button onClick={onClick} className="w-full bg-card rounded-[20px] p-4 flex items-center gap-3 text-left pressable">
       <span className="text-[28px]">{describeWeather(best.weatherCode).emoji}</span>
       <span className="flex-1 min-w-0">
         <span className="block text-[13px] text-secondary">Bester Schnee heute</span>

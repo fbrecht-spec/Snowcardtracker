@@ -37,7 +37,7 @@ export const AwardsGrid: React.FC<{ awards: Award[] }> = ({ awards }) => {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.03 }}
-            className="bg-card rounded-[14px] p-3.5"
+            className="bg-card rounded-[20px] p-3.5"
           >
             <div className="flex items-start justify-between">
               <span className={`w-9 h-9 rounded-full flex items-center justify-center text-on-accent ${award.isUnlocked ? COLORS[award.icon] ?? 'bg-accent' : 'bg-fill/[0.2]'}`}>

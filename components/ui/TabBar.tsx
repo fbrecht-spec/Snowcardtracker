@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { LucideIcon } from 'lucide-react';
 import { haptic } from '../../lib/feedback';
 
@@ -14,8 +15,8 @@ interface TabBarProps<T extends string> {
 }
 
 export const TabBar = <T extends string>({ tabs, active, onChange }: TabBarProps<T>) => (
-  <nav className="fixed bottom-0 inset-x-0 z-40 bg-bar/80 backdrop-blur-xl backdrop-saturate-150 border-t-[0.5px] border-separator/70 pb-[env(safe-area-inset-bottom)]">
-    <div className="mx-auto max-w-lg flex">
+  <nav className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(env(safe-area-inset-bottom),12px)] pointer-events-none">
+    <div className="mx-auto max-w-md flex p-1 rounded-[28px] bg-bar/90 backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_28px_rgb(var(--hero)/0.22)] dark:ring-1 dark:ring-separator pointer-events-auto">
       {tabs.map(tab => {
         const isActive = tab.id === active;
         return (
@@ -26,10 +27,13 @@ export const TabBar = <T extends string>({ tabs, active, onChange }: TabBarProps
               onChange(tab.id);
             }}
             aria-current={isActive ? 'page' : undefined}
-            className={`flex-1 h-[52px] pt-1.5 flex flex-col items-center gap-0.5 transition-colors ${isActive ? 'text-accent' : 'text-secondary'}`}
+            className={`relative flex-1 h-[52px] flex flex-col items-center justify-center gap-0.5 transition-colors ${isActive ? 'text-accent' : 'text-secondary'}`}
           >
-            <tab.icon size={24} strokeWidth={isActive ? 2.2 : 1.8} />
-            <span className="text-[10px] font-medium tracking-[0.01em]">{tab.label}</span>
+            {isActive && (
+              <motion.span layoutId="tab" className="absolute inset-0 rounded-[24px] bg-accent/10" transition={{ type: 'spring', damping: 30, stiffness: 400 }} />
+            )}
+            <tab.icon size={22} strokeWidth={isActive ? 2.2 : 1.8} />
+            <span className="text-[10px] font-medium ">{tab.label}</span>
           </button>
         );
       })}

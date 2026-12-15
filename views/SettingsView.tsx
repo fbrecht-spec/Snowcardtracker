@@ -56,7 +56,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ app, notify }) => {
   return (
     <Page title="Einstellungen">
       <section>
-        <h3 className="px-4 pb-1.5 text-[13px] uppercase tracking-[0.02em] text-secondary">Erscheinungsbild</h3>
+        <h3 className="px-4 pb-2 text-[15px] font-semibold">Erscheinungsbild</h3>
         <SegmentedControl<ThemePref>
           options={[{ value: 'system', label: 'Automatisch' }, { value: 'light', label: 'Hell' }, { value: 'dark', label: 'Dunkel' }]}
           value={theme.pref}

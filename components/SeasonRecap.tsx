@@ -56,7 +56,7 @@ export const SeasonRecap: React.FC<SeasonRecapProps> = ({ open, data, onClose, o
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[100] overflow-y-auto bg-gradient-to-br from-[#1e1b4b] via-[#1d4ed8] to-[#0891b2] text-white"
+          className="fixed inset-0 z-[100] overflow-y-auto bg-gradient-to-b from-[#0B2236] via-[#12304A] to-[#2A5676] text-white"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -113,7 +113,7 @@ export const SeasonRecap: React.FC<SeasonRecapProps> = ({ open, data, onClose, o
               <button
                 onClick={share}
                 disabled={!image}
-                className="w-full h-[52px] rounded-full bg-white text-[#1d4ed8] text-[17px] font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform disabled:opacity-70"
+                className="w-full h-[52px] rounded-full bg-white text-[#12304A] text-[17px] font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform disabled:opacity-70"
               >
                 {image ? <Share size={20} /> : <Loader2 size={20} className="animate-spin" />}
                 Als Bild teilen

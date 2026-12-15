@@ -54,6 +54,20 @@ export const computeSeasonBests = (days: SkiDay[]): SeasonBests => {
   return bests;
 };
 
+export interface SeasonTotals {
+  km: number;        // Summe aller eingetragenen Kilometer
+  avgKm: number;     // Ø über die Tage mit Kilometerangabe
+  ski: number;       // Tage auf Ski
+  snowboard: number; // Tage auf dem Snowboard
+}
+
+export const computeSeasonTotals = (days: SkiDay[]): SeasonTotals => {
+  const withKm = days.filter(d => d.km);
+  const km = withKm.reduce((sum, d) => sum + d.km!, 0);
+  const snowboard = days.filter(d => d.sport === 'snowboard').length;
+  return { km, avgKm: withKm.length ? km / withKm.length : 0, ski: days.length - snowboard, snowboard };
+};
+
 /** Geschätzte Skitage bis zum Break-even, auf Basis des Ø Tagespreises (Fallback: Ø Gebietspreis). */
 export const estimateDaysToBreakEven = (stats: SeasonStats, resorts: Resort[]) => {
   if (stats.net >= 0) return 0;

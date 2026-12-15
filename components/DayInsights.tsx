@@ -38,7 +38,7 @@ export const ConditionsCard: React.FC<{ days: SkiDay[] }> = ({ days }) => {
   if (!days.some(d => d.snow || d.weather)) return null;
 
   const pill = (emoji: string, label: string, count: number) => (
-    <div key={label} className={`rounded-[12px] px-3 py-2 text-center ${count ? 'bg-fill/[0.08] dark:bg-fill/[0.2]' : 'opacity-40'}`}>
+    <div key={label} className={`rounded-[14px] px-3 py-2 text-center ${count ? 'bg-fill/[0.08] dark:bg-fill/[0.2]' : 'opacity-40'}`}>
       <div className="text-[20px] leading-none">{emoji}</div>
       <div className="text-[17px] font-semibold tabular-nums mt-1">{count}</div>
       <div className="text-[11px] text-secondary">{label}</div>

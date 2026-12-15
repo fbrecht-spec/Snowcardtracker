@@ -33,7 +33,7 @@ const INN_PATH = `M${INN.map(([lat, lng]) => toSvg(lat, lng)).join('L')}`;
 
 export const TirolMap: React.FC<TirolMapProps> = ({ resorts, visits, selectedId, onSelect }) => (
   <div
-    className="relative overflow-hidden rounded-[14px] bg-gradient-to-br from-accent/[0.05] to-teal/[0.08] dark:from-accent/[0.12] dark:to-teal/[0.1]"
+    className="relative overflow-hidden rounded-[20px] bg-gradient-to-br from-accent/[0.05] to-teal/[0.08] dark:from-accent/[0.12] dark:to-teal/[0.1]"
     style={{ aspectRatio: `${MAP_W} / ${MAP_H}` }}
     onClick={() => onSelect(undefined)}
   >

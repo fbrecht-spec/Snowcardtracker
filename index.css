@@ -2,24 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
-/* iOS-Systemfarben (RGB-Kanäle), hell */
+/* Farben (RGB-Kanäle), hell: Nachtblau, Schnee und Abendsonne */
 :root {
-  --bg: 242 242 247;
+  --bg: 238 243 247;
   --card: 255 255 255;
-  --bar: 249 249 249;
-  --fill: 118 118 128;
-  --label: 0 0 0;
-  --secondary: 138 138 142;
-  --tertiary: 196 196 198;
-  --separator: 198 198 200;
-  --accent: 0 122 255;
-  --success: 52 199 89;
-  --warning: 255 149 0;
-  --danger: 255 59 48;
-  --indigo: 88 86 214;
-  --teal: 48 176 199;
+  --bar: 255 255 255;
+  --fill: 82 104 122;
+  --label: 16 38 59;
+  --secondary: 82 104 122;
+  --tertiary: 154 172 186;
+  --separator: 205 216 225;
+  --accent: 27 98 153;
+  --success: 25 122 72;
+  --warning: 176 88 0;
+  --danger: 200 45 45;
+  --indigo: 84 82 170;
+  --teal: 17 120 140;
   --on-accent: 255 255 255;
   --thumb: 255 255 255;
+  /* Bergpanorama im Seitenkopf */
+  --hero: 18 48 74;
+  --hero-label: 255 255 255;
+  --hero-secondary: 185 207 224;
+  --ridge: 42 86 118;
+  --trail: 255 180 84;
+  --sun: 176 88 0;
   color-scheme: light;
 }
 
@@ -42,6 +49,12 @@
   --danger: 255 46 136;
   --indigo: 178 107 255;
   --teal: 0 255 198;
+  --hero: 4 10 6;
+  --hero-label: 57 255 20;
+  --hero-secondary: 44 190 26;
+  --ridge: 14 48 20;
+  --trail: 0 229 255;
+  --sun: 178 107 255;
   color-scheme: dark;
 }
 
@@ -63,6 +76,12 @@
     --danger: 255 46 136;
     --indigo: 178 107 255;
     --teal: 0 255 198;
+    --hero: 4 10 6;
+    --hero-label: 57 255 20;
+    --hero-secondary: 44 190 26;
+    --ridge: 14 48 20;
+    --trail: 0 229 255;
+    --sun: 178 107 255;
     color-scheme: dark;
   }
 }

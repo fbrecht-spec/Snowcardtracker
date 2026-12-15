@@ -2,7 +2,7 @@ import React from 'react';
 import { Snowflake } from 'lucide-react';
 import { SkiDay } from '../types';
 import { formatDate, formatPrice } from '../lib/format';
-import { dayDetailsLine } from '../lib/dayMeta';
+import { dayDetailsLine, sportText } from '../lib/dayMeta';
 
 interface DayRowProps {
   day: SkiDay;
@@ -17,7 +17,7 @@ export const DayRow: React.FC<DayRowProps> = ({ day, resortName, glacier, onClic
   return (
   <Tag onClick={onClick} className={`w-full flex items-center text-left ${onClick ? 'pressable' : ''}`}>
     <div className="pl-4 py-2 shrink-0">
-      <div className="w-11 h-11 rounded-[10px] bg-accent/10 text-accent flex flex-col items-center justify-center leading-none">
+      <div className="w-11 h-11 rounded-[14px] bg-accent/10 text-accent flex flex-col items-center justify-center leading-none">
         <span className="text-[10px] font-semibold uppercase">{formatDate(day.date, { month: 'short' }).replace('.', '')}</span>
         <span className="text-[19px] font-semibold tabular-nums mt-0.5">{Number(day.date.split('-')[2])}</span>
       </div>
@@ -29,8 +29,9 @@ export const DayRow: React.FC<DayRowProps> = ({ day, resortName, glacier, onClic
           {glacier && <Snowflake size={13} className="text-teal shrink-0" aria-label="Gletscher" />}
         </div>
         <div className="text-[13px] text-secondary truncate">
-          {[formatDate(day.date, { weekday: 'long' }), dayDetailsLine(day)].filter(Boolean).join(' · ')}
+          {formatDate(day.date, { weekday: 'long' })} · {sportText(day.sport)}
         </div>
+        {dayDetailsLine(day) && <div className="text-[13px] text-secondary truncate">{dayDetailsLine(day)}</div>}
         {day.note && <div className="text-[13px] text-secondary/80 italic truncate">„{day.note}“</div>}
       </div>
       <div className="text-[17px] text-secondary tabular-nums">{formatPrice(day.priceAtTime)}</div>

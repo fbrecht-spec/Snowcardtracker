@@ -4,8 +4,8 @@ Kleine Web-App (PWA) zum Erfassen meiner Skitage in Tirol. Sie vergleicht den Pr
 Snowcard Tirol (vier Tarife) mit der Summe der Tageskartenpreise und zeigt den Break-even.
 
 - React 19, TypeScript, Vite, Tailwind CSS, Motion (Animationen), Recharts
-- iOS-nahes Design mit automatischem Hell-/Dunkelmodus
-- Übersicht mit Break-even-Ring, Logbuch mit Archiv, Gebiete mit Karte und Suche,
+- Design mit Bergpanorama im Seitenkopf, automatischer Hell-/Dunkelmodus (Neon)
+- Übersicht mit Weg zum Gipfel (= Break-even), Skitage mit Ski oder Snowboard, Logbuch mit Archiv, Gebiete mit Karte und Suche,
   Statistik mit interaktiven Diagrammen, Saisonvergleich und Erfolgen
 - Kein Backend. Alle Daten bleiben im `localStorage` des Geräts.
 - Online-Zusatz: Wetter und Schneehöhe über [Open-Meteo](https://open-meteo.com/) (CC BY 4.0);

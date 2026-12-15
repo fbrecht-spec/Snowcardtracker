@@ -27,6 +27,12 @@ export default {
         teal: token('teal'),
         'on-accent': token('on-accent'),
         thumb: token('thumb'),
+        hero: token('hero'),
+        'hero-label': token('hero-label'),
+        'hero-secondary': token('hero-secondary'),
+        ridge: token('ridge'),
+        trail: token('trail'),
+        sun: token('sun'),
       },
       fontFamily: {
         sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Inter Variable"', 'system-ui', 'sans-serif'],

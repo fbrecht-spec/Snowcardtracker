@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { ChevronsUpDown } from 'lucide-react';
 import { Sheet } from './ui/Sheet';
 import { ListGroup, ListRow } from './ui/List';
-import { Switch } from './ui/Controls';
-import { SkiDay } from '../types';
+import { SegmentedControl, Switch } from './ui/Controls';
+import { SkiDay, Sport } from '../types';
 import { DayDetails, Snowcard } from '../lib/useSnowcard';
 import { DayDetailsEditor } from './DayDetailsEditor';
+import { SPORT_OPTIONS, sportText } from '../lib/dayMeta';
 import { todayLocal } from '../lib/dateUtils';
 import { formatEuro } from '../lib/format';
 
@@ -22,6 +23,7 @@ export const DaySheet: React.FC<DaySheetProps> = ({ open, day, app, onClose, onS
   const { sortedResorts, state } = app;
   const [date, setDate] = useState(todayLocal());
   const [resortId, setResortId] = useState('');
+  const [sport, setSport] = useState<Sport>('ski');
   const [applyCurrentPrice, setApplyCurrentPrice] = useState(false);
   const [details, setDetails] = useState<DayDetails>({});
 
@@ -31,12 +33,14 @@ export const DaySheet: React.FC<DaySheetProps> = ({ open, day, app, onClose, onS
     if (day) {
       setDate(day.date);
       setResortId(day.resortId);
+      setSport(day.sport);
       setDetails({ snow: day.snow, weather: day.weather, topSpeed: day.topSpeed, km: day.km, companions: day.companions, note: day.note });
     } else {
       const last = [...state.skiDays].sort((a, b) => b.date.localeCompare(a.date))[0];
       const lastValid = last && sortedResorts.some(r => r.id === last.resortId) ? last.resortId : undefined;
       setDate(todayLocal());
       setResortId(lastValid ?? sortedResorts[0]?.id ?? '');
+      setSport('ski');
       setDetails({});
     }
     setApplyCurrentPrice(false);
@@ -48,7 +52,7 @@ export const DaySheet: React.FC<DaySheetProps> = ({ open, day, app, onClose, onS
   const price = day && !applyCurrentPrice ? day.priceAtTime : resort?.dailyPrice ?? 0;
 
   const save = () => {
-    const result = app.saveDay({ id: day?.id, date, resortId, applyCurrentPrice, ...details });
+    const result = app.saveDay({ id: day?.id, date, resortId, sport, applyCurrentPrice, ...details });
     if (result.saved) onSaved({ reachedBreakEven: result.reachedBreakEven, isNew: !day });
   };
 
@@ -60,6 +64,8 @@ export const DaySheet: React.FC<DaySheetProps> = ({ open, day, app, onClose, onS
       cancel={{ label: 'Abbrechen', onClick: onClose }}
       confirm={{ label: day ? 'Sichern' : 'Hinzufügen', onClick: save, disabled: !date || (!resort && !deletedResort) }}
     >
+      <SegmentedControl options={SPORT_OPTIONS.map(o => ({ value: o.value, label: sportText(o.value) }))} value={sport} onChange={setSport} large />
+
       <ListGroup>
         <ListRow
           title="Datum"

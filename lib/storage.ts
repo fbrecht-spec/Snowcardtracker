@@ -49,6 +49,7 @@ const normalizeSkiDay = (raw: unknown): SkiDay | null => {
     date: raw.date,
     resortId: raw.resortId,
     priceAtTime: isNumber(raw.priceAtTime) ? raw.priceAtTime : 0,
+    sport: raw.sport === 'snowboard' ? 'snowboard' : 'ski', // ältere Skitage ohne Angabe zählen als Ski
   };
   if (typeof raw.resortName === 'string') day.resortName = raw.resortName;
   if (SNOW.includes(raw.snow)) day.snow = raw.snow;

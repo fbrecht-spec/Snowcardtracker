@@ -17,7 +17,7 @@ export const Toast: React.FC<{ toast: ToastData | null; onDismiss: () => void }>
   }, [toast, onDismiss]);
 
   return (
-    <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+64px)] z-[60] flex justify-center px-4 pointer-events-none">
+    <div className="fixed inset-x-0 bottom-[calc(max(env(safe-area-inset-bottom),12px)+70px)] z-[60] flex justify-center px-4 pointer-events-none">
       <AnimatePresence>
         {toast && (
           <motion.div
@@ -26,7 +26,7 @@ export const Toast: React.FC<{ toast: ToastData | null; onDismiss: () => void }>
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ type: 'spring', damping: 28, stiffness: 380 }}
-            className="pointer-events-auto max-w-lg w-full flex items-center gap-3 rounded-2xl bg-[#1C1C1E]/90 dark:bg-[#2C2C2E]/90 backdrop-blur-xl text-white pl-4 pr-2 py-2 shadow-xl"
+            className="pointer-events-auto max-w-lg w-full flex items-center gap-3 rounded-2xl bg-[#12304A]/95 dark:bg-[#2C2C2E]/95 backdrop-blur-xl text-white pl-4 pr-2 py-2 shadow-xl"
             role="status"
           >
             <span className="flex-1 text-[15px]">{toast.message}</span>
@@ -36,7 +36,7 @@ export const Toast: React.FC<{ toast: ToastData | null; onDismiss: () => void }>
                   toast.action!.onClick();
                   onDismiss();
                 }}
-                className="px-3 py-1.5 rounded-xl text-[15px] font-semibold text-[#0A84FF] active:bg-white/10"
+                className="px-3 py-1.5 rounded-xl text-[15px] font-semibold text-[#FFB454] active:bg-white/10"
               >
                 {toast.action.label}
               </button>
@@ -56,7 +56,7 @@ interface EmptyStateProps {
 }
 
 export const EmptyState: React.FC<EmptyStateProps> = ({ icon: Icon, title, text, action }) => (
-  <div className="bg-card rounded-[10px] px-6 py-10 flex flex-col items-center text-center">
+  <div className="bg-card rounded-[20px] px-6 py-10 flex flex-col items-center text-center">
     <div className="w-14 h-14 rounded-full bg-accent/10 text-accent flex items-center justify-center mb-3">
       <Icon size={28} />
     </div>
@@ -72,10 +72,10 @@ export const EmptyState: React.FC<EmptyStateProps> = ({ icon: Icon, title, text,
 
 /** Karte mit Titelzeile, für Diagramme und Kennzahlen. */
 export const Card: React.FC<{ title?: React.ReactNode; trailing?: React.ReactNode; className?: string; children: React.ReactNode }> = ({ title, trailing, className, children }) => (
-  <section className={`bg-card rounded-[14px] p-4 ${className ?? ''}`}>
+  <section className={`bg-card rounded-[20px] p-4 ${className ?? ''}`}>
     {(title || trailing) && (
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-[15px] font-semibold">{title}</h3>
+        <h3 className="text-[17px] font-semibold">{title}</h3>
         {trailing}
       </div>
     )}

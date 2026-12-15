@@ -3,7 +3,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 export type ThemePref = 'system' | 'light' | 'dark';
 
 const STORAGE_KEY = 'snowcard_theme';
-const BG = { light: '#F2F2F7', dark: '#000000' };
+const BG = { light: '#12304A', dark: '#040A06' }; // wie --hero
 const media = () => window.matchMedia('(prefers-color-scheme: dark)');
 
 const readPref = (): ThemePref => {

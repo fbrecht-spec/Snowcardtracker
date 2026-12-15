@@ -2,8 +2,9 @@ import React from 'react';
 import { CalendarDays, CloudSnow, Euro, Gift, HardDriveDownload, Plus, TrendingDown, TriangleAlert } from 'lucide-react';
 import { Page, NavButton } from '../components/ui/Page';
 import { ListGroup, ListRow } from '../components/ui/List';
-import { AnimatedNumber, ProgressRing } from '../components/ui/Controls';
+import { AnimatedNumber } from '../components/ui/Controls';
 import { EmptyState } from '../components/ui/Feedback';
+import { MountainProgress } from '../components/MountainPanorama';
 import { DayRow } from '../components/DayRow';
 import { SkiDay } from '../types';
 import { TIER_INFO } from '../constants';
@@ -49,9 +50,29 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEdi
       title="Übersicht"
       subtitle={`Saison ${shortSeasonLabel(currentSeasonLabel)} · ${TIER_INFO.find(t => t.key === state.settings.activeTier)?.label} ${formatEuro(s.snowcardPrice)}`}
       trailing={<NavButton onClick={onAddDay} label="Skitag hinzufügen"><Plus size={20} strokeWidth={2.5} /></NavButton>}
+      hero={
+        <>
+          <div className="mx-auto max-w-lg px-5 pt-4">
+            <div className="text-[15px] font-semibold">{s.isProfitable ? 'Ersparnis' : 'Noch offen'}</div>
+            <AnimatedNumber
+              value={Math.abs(s.net)}
+              format={s.isProfitable ? n => `+${euro(n)}` : euro}
+              className="block text-[56px] leading-[1.05] font-bold tracking-[-0.03em] dark:[text-shadow:0_0_18px_rgb(var(--label)/0.45)]"
+            />
+            <div className="text-[15px] text-hero-secondary mt-1">
+              {s.isProfitable
+                ? `Break-even am ${s.breakEvenDate && formatDayLong(s.breakEvenDate)}`
+                : s.daysCount === 0
+                  ? 'bis sich die Snowcard lohnt'
+                  : `ca. ${daysLeft} ${daysLeft === 1 ? 'Skitag' : 'Skitage'} bis zum Break-even`}
+            </div>
+          </div>
+          <MountainProgress progress={s.progress} />
+        </>
+      }
     >
       {backupDue && (
-        <section className="bg-card rounded-[14px] p-4 flex gap-3">
+        <section className="bg-card rounded-[20px] p-4 flex gap-3">
           <HardDriveDownload size={22} className="text-accent shrink-0 mt-0.5" />
           <div className="flex-1">
             <div className="text-[15px] font-semibold">Zeit für ein Backup</div>
@@ -66,7 +87,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEdi
       )}
 
       {otherSeasons.length > 0 && (
-        <section className="bg-card rounded-[14px] p-4 flex gap-3">
+        <section className="bg-card rounded-[20px] p-4 flex gap-3">
           <TriangleAlert size={22} className="text-warning shrink-0 mt-0.5" />
           <div className="flex-1">
             <div className="text-[15px] font-semibold">Nicht archivierte Skitage</div>
@@ -84,39 +105,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEdi
         </section>
       )}
 
-      {/* Break-even */}
-      <section className="bg-card rounded-[14px] p-5 flex items-center gap-5">
-        <ProgressRing progress={s.progress} size={124} stroke={13}>
-          <AnimatedNumber value={Math.round(s.progress * 100)} format={n => `${Math.round(n)}%`} className="text-[26px] font-bold leading-none" />
-          <span className="text-[11px] text-secondary mt-1">Break-even</span>
-        </ProgressRing>
-        <div className="min-w-0">
-          {s.isProfitable ? (
-            <>
-              <div className="text-[13px] font-semibold text-success uppercase tracking-wide">Ersparnis</div>
-              <AnimatedNumber value={s.net} format={n => `+${euro(n)}`} className="block text-[34px] font-bold leading-tight text-success" />
-              <div className="text-[13px] text-secondary">
-                Break-even am {s.breakEvenDate && formatDayLong(s.breakEvenDate)}
-              </div>
-            </>
-          ) : (
-            <>
-              <div className="text-[13px] font-semibold text-secondary uppercase tracking-wide">Noch offen</div>
-              <AnimatedNumber value={-s.net} format={euro} className="block text-[34px] font-bold leading-tight" />
-              <div className="text-[13px] text-secondary">
-                {s.daysCount === 0 ? 'bis sich die Snowcard lohnt' : `ca. ${daysLeft} ${daysLeft === 1 ? 'Skitag' : 'Skitage'} bis zum Break-even`}
-              </div>
-            </>
-          )}
-          <div className="text-[13px] text-secondary mt-2 tabular-nums">{formatEuro(s.totalValue)} von {formatEuro(s.snowcardPrice)}</div>
-        </div>
-      </section>
-
       <BestSnowTeaser weather={weather} resorts={state.settings.resorts} onClick={onShowResorts} />
 
       <div className="grid grid-cols-2 gap-3">
         {tiles.map(t => (
-          <section key={t.label} className="bg-card rounded-[14px] p-4">
+          <section key={t.label} className="bg-card rounded-[20px] p-4">
             <div className={`flex items-center gap-1.5 text-[13px] font-semibold ${t.color}`}>
               <t.icon size={16} /> {t.label}
             </div>
