@@ -9,10 +9,10 @@ import { DayRow } from '../components/DayRow';
 import { SkiDay } from '../types';
 import { TIER_INFO } from '../constants';
 import { Snowcard } from '../lib/useSnowcard';
-import { estimateDaysToBreakEven } from '../lib/stats';
+import { computeSeasonBests, estimateDaysToBreakEven } from '../lib/stats';
 import { BACKUP_REMINDER_DAYS, daysSinceBackup } from '../lib/backup';
-import { WeatherInfo } from '../lib/weather';
-import { BestSnowTeaser } from '../components/BestSnowCard';
+import { TopSpeedTile } from '../components/TopSpeedTile';
+import { StatsSections } from '../components/StatsSections';
 import { formatDayLong, formatEuro, shortSeasonLabel } from '../lib/format';
 
 
@@ -26,16 +26,16 @@ interface OverviewViewProps {
   onEditDay: (day: SkiDay) => void;
   onShowLogbook: () => void;
   onBackup: () => void;
-  weather: WeatherInfo;
-  onShowResorts: () => void;
+  onShowRecap: () => void;
 }
 
-export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEditDay, onShowLogbook, onBackup, weather, onShowResorts }) => {
+export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEditDay, onShowLogbook, onBackup, onShowRecap }) => {
   const { seasonStats: s, seasonDays, otherSeasons, currentSeasonLabel, state } = app;
   const daysLeft = estimateDaysToBreakEven(s, state.settings.resorts);
   const hasData = state.skiDays.length + state.archivedSeasons.length > 0;
   const backupAge = daysSinceBackup(state.lastBackupAt);
   const backupDue = hasData && (backupAge === undefined || backupAge >= BACKUP_REMINDER_DAYS);
+  const fastestDay = computeSeasonBests(seasonDays).topSpeed;
   const recent = [...seasonDays].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   const tiles = [
@@ -105,8 +105,6 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEdi
         </section>
       )}
 
-      <BestSnowTeaser weather={weather} resorts={state.settings.resorts} onClick={onShowResorts} />
-
       <div className="grid grid-cols-2 gap-3">
         {tiles.map(t => (
           <section key={t.label} className="bg-card rounded-[20px] p-4">
@@ -118,6 +116,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEdi
           </section>
         ))}
       </div>
+
+      <TopSpeedTile day={fastestDay} resortNameOf={app.resortNameOf} onOpenDay={onEditDay} />
 
       {recent.length > 0 ? (
         <ListGroup header="Letzte Skitage">
@@ -141,6 +141,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEdi
           action={{ label: 'Skitag eintragen', onClick: onAddDay }}
         />
       )}
+
+      <StatsSections app={app} onShowRecap={onShowRecap} onOpenDay={onEditDay} />
     </Page>
   );
 };

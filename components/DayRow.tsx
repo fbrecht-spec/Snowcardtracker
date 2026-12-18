@@ -1,8 +1,8 @@
 import React from 'react';
-import { Snowflake } from 'lucide-react';
+import { CircleAlert, Snowflake } from 'lucide-react';
 import { SkiDay } from '../types';
 import { formatDate, formatPrice } from '../lib/format';
-import { dayDetailsLine, sportText } from '../lib/dayMeta';
+import { dayDetailsLine, missingDetails, sportText } from '../lib/dayMeta';
 
 interface DayRowProps {
   day: SkiDay;
@@ -14,6 +14,8 @@ interface DayRowProps {
 /** Zeile im Logbuch: Kalenderblatt, Gebiet, Wochentag, Preis. */
 export const DayRow: React.FC<DayRowProps> = ({ day, resortName, glacier, onClick }) => {
   const Tag = onClick ? 'button' : 'div';
+  // Hinweis nur bei bearbeitbaren Tagen (archivierte Saisons lassen sich nicht mehr ergänzen)
+  const missing = onClick ? missingDetails(day) : [];
   return (
   <Tag onClick={onClick} className={`w-full flex items-center text-left ${onClick ? 'pressable' : ''}`}>
     <div className="pl-4 py-2 shrink-0">
@@ -27,6 +29,7 @@ export const DayRow: React.FC<DayRowProps> = ({ day, resortName, glacier, onClic
         <div className="text-[17px] leading-[22px] flex items-center gap-1.5 min-w-0">
           <span className="truncate">{resortName}</span>
           {glacier && <Snowflake size={13} className="text-teal shrink-0" aria-label="Gletscher" />}
+          {missing.length > 0 && <CircleAlert size={14} className="text-warning shrink-0" aria-label={`Es fehlen noch: ${missing.join(', ')}`} />}
         </div>
         <div className="text-[13px] text-secondary truncate">
           {formatDate(day.date, { weekday: 'long' })} · {sportText(day.sport)}

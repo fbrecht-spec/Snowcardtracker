@@ -1,6 +1,6 @@
 import React, { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { BookOpen, ChartColumn, LayoutGrid, MountainSnow, Settings } from 'lucide-react';
+import { BookOpen, LayoutGrid, MountainSnow, Settings } from 'lucide-react';
 import { Resort, SkiDay } from './types';
 import { useSnowcard } from './lib/useSnowcard';
 import { useWeather } from './lib/weather';
@@ -15,16 +15,14 @@ import { companionRanking } from './lib/dayMeta';
 import { OverviewView } from './views/OverviewView';
 import { LogbookView } from './views/LogbookView';
 import { ResortsView } from './views/ResortsView';
-import { StatsView } from './views/StatsView';
 import { SettingsView } from './views/SettingsView';
 
-type Tab = 'overview' | 'logbook' | 'resorts' | 'stats' | 'settings';
+type Tab = 'overview' | 'logbook' | 'resorts' | 'settings';
 
 const TABS: TabItem<Tab>[] = [
   { id: 'overview', label: 'Übersicht', icon: LayoutGrid },
   { id: 'logbook', label: 'Logbuch', icon: BookOpen },
   { id: 'resorts', label: 'Gebiete', icon: MountainSnow },
-  { id: 'stats', label: 'Statistik', icon: ChartColumn },
   { id: 'settings', label: 'Einstellungen', icon: Settings },
 ];
 
@@ -82,10 +80,9 @@ const App: React.FC = () => {
   }, [app]);
 
   const views: Record<Tab, React.ReactNode> = {
-    overview: <OverviewView app={app} onAddDay={openAddDay} onEditDay={openEditDay} onShowLogbook={() => setTab('logbook')} onBackup={backup} weather={weather} onShowResorts={() => setTab('resorts')} />,
+    overview: <OverviewView app={app} onAddDay={openAddDay} onEditDay={openEditDay} onShowLogbook={() => setTab('logbook')} onBackup={backup} onShowRecap={() => setShowRecap(true)} />,
     logbook: <LogbookView app={app} onAddDay={openAddDay} onEditDay={openEditDay} onDeleteDay={deleteDay} />,
     resorts: <ResortsView app={app} weather={weather} onOpenResort={resort => setResortSheet({ open: true, resort })} />,
-    stats: <StatsView app={app} onShowRecap={() => setShowRecap(true)} onOpenDay={openEditDay} />,
     settings: <SettingsView app={app} notify={notify} />,
   };
 

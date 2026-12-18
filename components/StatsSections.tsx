@@ -1,25 +1,25 @@
 import React, { useMemo } from 'react';
-import { ChartColumn, Sparkles } from 'lucide-react';
-import { Page } from '../components/ui/Page';
-import { Card, EmptyState } from '../components/ui/Feedback';
-import { BreakEvenChart, MonthlyChart, RankingBars, SeasonComparison, SeasonSummary } from '../components/Charts';
-import { AwardsGrid } from '../components/AwardsGrid';
-import { CompanionsCard, ConditionsCard } from '../components/DayInsights';
-import { SeasonBestsCard } from '../components/SeasonBestsCard';
-import { SeasonTotalsCard } from '../components/SeasonTotalsCard';
-import { SeasonCalendar } from '../components/SeasonCalendar';
+import { Sparkles } from 'lucide-react';
+import { Card } from './ui/Feedback';
+import { BreakEvenChart, MonthlyChart, RankingBars, SeasonComparison, SeasonSummary } from './Charts';
+import { AwardsGrid } from './AwardsGrid';
+import { CompanionsCard, ConditionsCard } from './DayInsights';
+import { SeasonBestsCard } from './SeasonBestsCard';
+import { SeasonTotalsCard } from './SeasonTotalsCard';
+import { SeasonCalendar } from './SeasonCalendar';
 import { Snowcard } from '../lib/useSnowcard';
 import { SkiDay } from '../types';
 import { computeAwards, computeSeasonStats } from '../lib/stats';
 import { shortSeasonLabel } from '../lib/format';
 
-interface StatsViewProps {
+interface StatsSectionsProps {
   app: Snowcard;
   onShowRecap: () => void;
   onOpenDay: (day: SkiDay) => void;
 }
 
-export const StatsView: React.FC<StatsViewProps> = ({ app, onShowRecap, onOpenDay }) => {
+/** Statistik der Saison als Abschnitt unter der Übersicht. */
+export const StatsSections: React.FC<StatsSectionsProps> = ({ app, onShowRecap, onOpenDay }) => {
   const { seasonDays, seasonStats, state, currentSeasonLabel } = app;
 
   const ranking = useMemo(() => {
@@ -50,7 +50,9 @@ export const StatsView: React.FC<StatsViewProps> = ({ app, onShowRecap, onOpenDa
   const unlocked = awards.filter(a => a.isUnlocked).length;
 
   return (
-    <Page title="Statistik" subtitle={`Saison ${shortSeasonLabel(currentSeasonLabel)}`}>
+    <>
+      <h2 className="text-[22px] font-bold px-1 -mb-4">Statistik</h2>
+
       <button
         onClick={onShowRecap}
         className="w-full rounded-[20px] p-4 flex items-center gap-3 text-left text-hero-label bg-hero dark:ring-1 dark:ring-separator active:scale-[0.98] transition-transform"
@@ -62,9 +64,7 @@ export const StatsView: React.FC<StatsViewProps> = ({ app, onShowRecap, onOpenDa
         </span>
       </button>
 
-      {seasonDays.length === 0 ? (
-        <EmptyState icon={ChartColumn} title="Noch keine Daten" text="Sobald du Skitage einträgst, siehst du hier Kurven, Monate und Lieblingsgebiete." />
-      ) : (
+      {seasonDays.length > 0 && (
         <>
           <Card title="Amortisation" trailing={<span className="text-[13px] text-secondary">Antippen für Details</span>}>
             <BreakEvenChart days={seasonDays} tiers={state.settings.snowcardTiers} activeTier={state.settings.activeTier} resortNameOf={app.resortNameOf} />
@@ -105,6 +105,6 @@ export const StatsView: React.FC<StatsViewProps> = ({ app, onShowRecap, onOpenDa
         </div>
         <AwardsGrid awards={awards} />
       </section>
-    </Page>
+    </>
   );
 };

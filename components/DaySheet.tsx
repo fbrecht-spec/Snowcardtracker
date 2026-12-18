@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronsUpDown } from 'lucide-react';
+import { ChevronsUpDown, CircleAlert } from 'lucide-react';
 import { Sheet } from './ui/Sheet';
 import { ListGroup, ListRow } from './ui/List';
 import { SegmentedControl, Switch } from './ui/Controls';
 import { SkiDay, Sport } from '../types';
 import { DayDetails, Snowcard } from '../lib/useSnowcard';
 import { DayDetailsEditor } from './DayDetailsEditor';
-import { SPORT_OPTIONS, sportText } from '../lib/dayMeta';
+import { SPORT_OPTIONS, missingDetails, sportText } from '../lib/dayMeta';
 import { todayLocal } from '../lib/dateUtils';
 import { formatEuro } from '../lib/format';
 
@@ -50,6 +50,9 @@ export const DaySheet: React.FC<DaySheetProps> = ({ open, day, app, onClose, onS
   const deletedResort = day && !resort && day.resortId === resortId;
   const resortLabel = resort?.name ?? (deletedResort ? `${day.resortName ?? 'Unbekannt'} (gelöscht)` : 'Gebiet wählen');
   const price = day && !applyCurrentPrice ? day.priceAtTime : resort?.dailyPrice ?? 0;
+
+  // Beim Bearbeiten: was fehlt noch? Aktualisiert sich live beim Ausfüllen.
+  const missing = day ? missingDetails(details) : [];
 
   const save = () => {
     const result = app.saveDay({ id: day?.id, date, resortId, sport, applyCurrentPrice, ...details });
@@ -112,6 +115,12 @@ export const DaySheet: React.FC<DaySheetProps> = ({ open, day, app, onClose, onS
             trailing={<Switch checked={applyCurrentPrice} onChange={setApplyCurrentPrice} label="Aktuellen Gebietspreis übernehmen" />}
           />
         </ListGroup>
+      )}
+
+      {missing.length > 0 && (
+        <p className="flex items-start gap-2 px-1 text-[13px] text-warning">
+          <CircleAlert size={16} className="shrink-0 mt-px" /> Es fehlen noch: {missing.join(', ')}
+        </p>
       )}
 
       <DayDetailsEditor value={details} onChange={setDetails} suggestions={app.knownCompanions} />

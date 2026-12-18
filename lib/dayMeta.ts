@@ -40,6 +40,18 @@ export const dayDetailsLine = (day: SkiDay) =>
     .filter(Boolean)
     .join(' · ');
 
+/** Angaben, die ein vollständig erfasster Skitag hat. Begleiter und Notiz sind bewusst optional. */
+const EXPECTED_DETAILS: { key: 'snow' | 'weather' | 'km' | 'topSpeed'; label: string }[] = [
+  { key: 'snow', label: 'Schnee' },
+  { key: 'weather', label: 'Wetter' },
+  { key: 'km', label: 'Kilometer' },
+  { key: 'topSpeed', label: 'Höchsttempo' },
+];
+
+/** Namen der Angaben, die bei einem Skitag noch fehlen (leer = vollständig). */
+export const missingDetails = (day: Pick<SkiDay, 'snow' | 'weather' | 'km' | 'topSpeed'>) =>
+  EXPECTED_DETAILS.filter(f => !day[f.key]).map(f => f.label);
+
 /** Häufigkeit der Begleiter, häufigste zuerst. */
 export const companionRanking = (days: SkiDay[]) => {
   const counts: Record<string, number> = {};

@@ -80,24 +80,3 @@ export const BestSnowCard: React.FC<BestSnowCardProps> = ({ weather, resorts, on
     </Card>
   );
 };
-
-/** Kompakte Zeile für die Übersicht. */
-export const BestSnowTeaser: React.FC<{ weather: WeatherInfo; resorts: Resort[]; onClick: () => void }> = ({ weather, resorts, onClick }) => {
-  const best = weather.ranking[0];
-  const resort = best && resorts.find(r => r.id === best.resortId);
-  if (!best || !resort || snowScore(best) === 0) return null;
-  return (
-    <button onClick={onClick} className="w-full bg-card rounded-[20px] p-4 flex items-center gap-3 text-left pressable">
-      <span className="text-[28px]">{describeWeather(best.weatherCode).emoji}</span>
-      <span className="flex-1 min-w-0">
-        <span className="block text-[13px] text-secondary">Bester Schnee heute</span>
-        <span className="block text-[17px] font-semibold truncate">{resort.name}</span>
-      </span>
-      <span className="text-right shrink-0">
-        <span className="block text-[17px] font-semibold tabular-nums">{best.snowDepthCm} cm</span>
-        {best.newSnowCm > 0 && <span className="block text-[12px] text-accent">+{best.newSnowCm} cm neu</span>}
-      </span>
-      <ChevronRight size={16} className="text-tertiary" />
-    </button>
-  );
-};
