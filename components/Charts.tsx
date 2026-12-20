@@ -52,10 +52,10 @@ export const BreakEvenChart: React.FC<BreakEvenChartProps> = ({ days, tiers, act
             <ReferenceLine
               key={t.key}
               y={tiers[t.key]}
-              stroke={css(t.color, t.key === activeTier ? 1 : 0.45)}
+              stroke={css(`${t.color}-text`, t.key === activeTier ? 1 : 0.45)}
               strokeWidth={t.key === activeTier ? 1.5 : 1}
               strokeDasharray="4 4"
-              label={t.key === activeTier ? { value: t.label, position: 'insideTopLeft', fill: css(t.color), fontSize: 10, fontWeight: 600 } : undefined}
+              label={t.key === activeTier ? { value: t.label, position: 'insideTopLeft', fill: css(`${t.color}-text`), fontSize: 10, fontWeight: 600 } : undefined}
             />
           ))}
           <Tooltip
@@ -82,7 +82,7 @@ export const BreakEvenChart: React.FC<BreakEvenChartProps> = ({ days, tiers, act
     <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[12px] text-secondary">
       {TIER_LINES.map(t => (
         <span key={t.key} className={`flex items-center gap-1.5 ${t.key === activeTier ? 'text-label font-semibold' : ''}`}>
-          <span className="w-3 border-t-2 border-dashed" style={{ borderColor: css(t.color) }} />
+          <span className="w-3 border-t-2 border-dashed" style={{ borderColor: css(`${t.color}-text`) }} />
           {t.label} {formatEuro(tiers[t.key])}
         </span>
       ))}

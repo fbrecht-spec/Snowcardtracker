@@ -33,7 +33,7 @@ let fire: confetti.CreateTypes | null = null;
 
 export const celebrate = () => {
   fire ??= confetti.create(undefined, { resize: true, useWorker: false });
-  const colors = ['#007AFF', '#34C759', '#5AC8FA', '#FFCC00', '#FFFFFF'];
+  const colors = ['#5699DA', '#75E6DA', '#C0D5EF', '#FA49B0', '#FFFFFF'];
   const base = { particleCount: 70, spread: 70, startVelocity: 45, colors, disableForReducedMotion: true };
   fire({ ...base, angle: 60, origin: { x: 0, y: 0.7 } });
   fire({ ...base, angle: 120, origin: { x: 1, y: 0.7 } });

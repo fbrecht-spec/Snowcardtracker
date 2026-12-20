@@ -26,7 +26,7 @@ export const Toast: React.FC<{ toast: ToastData | null; onDismiss: () => void }>
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ type: 'spring', damping: 28, stiffness: 380 }}
-            className="pointer-events-auto max-w-lg w-full flex items-center gap-3 rounded-2xl bg-[#12304A]/95 dark:bg-[#2C2C2E]/95 backdrop-blur-xl text-white pl-4 pr-2 py-2 shadow-xl"
+            className="pointer-events-auto max-w-lg w-full flex items-center gap-3 rounded-2xl bg-[#162436]/95 dark:bg-[#314462]/95 backdrop-blur-xl text-white pl-4 pr-2 py-2 shadow-xl"
             role="status"
           >
             <span className="flex-1 text-[15px]">{toast.message}</span>
@@ -36,7 +36,7 @@ export const Toast: React.FC<{ toast: ToastData | null; onDismiss: () => void }>
                   toast.action!.onClick();
                   onDismiss();
                 }}
-                className="px-3 py-1.5 rounded-xl text-[15px] font-semibold text-[#FFB454] active:bg-white/10"
+                className="px-3 py-1.5 rounded-xl text-[15px] font-semibold text-[#75E6DA] active:bg-white/10"
               >
                 {toast.action.label}
               </button>

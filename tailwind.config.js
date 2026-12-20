@@ -28,12 +28,18 @@ export default {
         'on-accent': token('on-accent'),
         thumb: token('thumb'),
         hero: token('hero'),
+        horizon: token('horizon'),
         'hero-label': token('hero-label'),
         'hero-secondary': token('hero-secondary'),
         ridge: token('ridge'),
         trail: token('trail'),
+        'on-trail': token('on-trail'),
         sun: token('sun'),
       },
+      // Text und Symbole nutzen die lesbaren Varianten, Flächen die Palettenfarben oben
+      textColor: Object.fromEntries(
+        ['accent', 'success', 'warning', 'danger', 'indigo', 'teal'].map(name => [name, token(`${name}-text`)]),
+      ),
       fontFamily: {
         sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Inter Variable"', 'system-ui', 'sans-serif'],
       },

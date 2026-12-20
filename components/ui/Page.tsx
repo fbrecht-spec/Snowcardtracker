@@ -51,9 +51,9 @@ export const Page: React.FC<PageProps> = ({ title, subtitle, trailing, hero, chi
         </div>
       </header>
 
-      <div className="bg-hero text-hero-label overflow-hidden pt-[calc(env(safe-area-inset-top)+48px)]">
+      <div className="bg-gradient-to-b from-hero to-horizon text-hero-label overflow-hidden pt-[calc(env(safe-area-inset-top)+48px)]">
         <div className="mx-auto max-w-lg px-5">
-          <h1 className={hero ? 'sr-only' : 'text-[34px] leading-[41px] font-bold tracking-[-0.02em] dark:[text-shadow:0_0_18px_rgb(var(--label)/0.45)]'}>{title}</h1>
+          <h1 className={hero ? 'sr-only' : 'text-[34px] leading-[41px] font-bold tracking-[-0.02em]'}>{title}</h1>
           {subtitle && <div className="text-[15px] text-hero-secondary mt-0.5">{subtitle}</div>}
         </div>
         {hero ?? <MountainRidge />}
@@ -71,7 +71,7 @@ export const NavButton: React.FC<{ onClick: () => void; label: string; children:
   <button
     onClick={onClick}
     aria-label={label}
-    className="h-9 min-w-9 px-2 rounded-full bg-trail text-hero flex items-center justify-center gap-1 text-[15px] font-semibold active:opacity-60 transition-opacity"
+    className="h-9 min-w-9 px-2 rounded-full bg-trail text-on-trail flex items-center justify-center gap-1 text-[15px] font-semibold active:opacity-60 transition-opacity"
   >
     {children}
   </button>

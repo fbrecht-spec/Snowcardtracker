@@ -25,8 +25,8 @@ export default defineConfig({
         lang: 'de',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#12304A',
-        background_color: '#12304A',
+        theme_color: '#5699DA',
+        background_color: '#5699DA',
         start_url: BASE,
         scope: BASE,
         icons: [

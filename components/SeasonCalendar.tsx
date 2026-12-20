@@ -83,7 +83,7 @@ export const SeasonCalendar: React.FC<SeasonCalendarProps> = ({ days, seasonLabe
                       }}
                       aria-label={`${formatDayLong(date)}${count ? `: ${count} Skitag` : ''}`}
                       className={`aspect-square rounded-[2px] ${
-                        count >= 2 ? 'bg-indigo' : count === 1 ? 'bg-accent' : future ? 'bg-fill/[0.05] dark:bg-fill/[0.12]' : 'bg-fill/[0.12] dark:bg-fill/[0.24]'
+                        count >= 2 ? 'bg-trail' : count === 1 ? 'bg-accent' : future ? 'bg-fill/[0.05] dark:bg-fill/[0.12]' : 'bg-fill/[0.12] dark:bg-fill/[0.24]'
                       } ${isSel ? 'ring-2 ring-label ring-offset-1 ring-offset-card' : ''} ${date === today ? 'outline outline-1 outline-accent' : ''}`}
                     />
                   );
@@ -109,7 +109,7 @@ export const SeasonCalendar: React.FC<SeasonCalendarProps> = ({ days, seasonLabe
         ) : (
           <div className="flex items-center gap-3 text-secondary">
             <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-[2px] bg-accent" /> Skitag</span>
-            <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-[2px] bg-indigo" /> mehrere</span>
+            <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-[2px] bg-trail" /> mehrere</span>
             <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-[2px] outline outline-1 outline-accent" /> heute</span>
             <span className="ml-auto">Tag antippen</span>
           </div>

@@ -3,7 +3,7 @@
 import sharp from 'sharp';
 import { writeFile } from 'node:fs/promises';
 
-const BLUE = '#2563EB'; // Tailwind blue-600, wie das Logo im Header
+const BLUE = '#5699DA'; // wie --hero (hell)
 
 // lucide "cloud-snow" (ISC-Lizenz), viewBox 24x24
 const CLOUD_SNOW = `

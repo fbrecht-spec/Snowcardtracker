@@ -80,7 +80,7 @@ const App: React.FC = () => {
   }, [app]);
 
   const views: Record<Tab, React.ReactNode> = {
-    overview: <OverviewView app={app} onAddDay={openAddDay} onEditDay={openEditDay} onShowLogbook={() => setTab('logbook')} onBackup={backup} onShowRecap={() => setShowRecap(true)} />,
+    overview: <OverviewView app={app} onAddDay={openAddDay} onEditDay={openEditDay} onBackup={backup} onShowRecap={() => setShowRecap(true)} />,
     logbook: <LogbookView app={app} onAddDay={openAddDay} onEditDay={openEditDay} onDeleteDay={deleteDay} />,
     resorts: <ResortsView app={app} weather={weather} onOpenResort={resort => setResortSheet({ open: true, resort })} />,
     settings: <SettingsView app={app} notify={notify} />,

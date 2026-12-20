@@ -44,7 +44,7 @@ export const LEGACY_SNOWCARD_TIERS: Partial<SnowcardTiers> = {
 
 export const TIER_INFO: { key: SnowcardTierKey; label: string; short: string; color: string }[] = [
   { key: 'normal', label: 'Erwachsene', short: 'Erw.', color: 'danger' },
-  { key: 'vorverkauf', label: 'Erwachsene VVK', short: 'Erw. VVK', color: 'warning' },
+  { key: 'vorverkauf', label: 'Erwachsene VVK', short: 'Erw. VVK', color: 'indigo' },
   { key: 'ermassigt', label: 'Ermäßigt', short: 'Erm.', color: 'success' },
-  { key: 'ermassigtVvk', label: 'Ermäßigt VVK', short: 'Erm. VVK', color: 'teal' },
+  { key: 'ermassigtVvk', label: 'Ermäßigt VVK', short: 'Erm. VVK', color: 'accent' },
 ];

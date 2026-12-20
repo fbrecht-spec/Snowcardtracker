@@ -3,7 +3,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 export type ThemePref = 'system' | 'light' | 'dark';
 
 const STORAGE_KEY = 'snowcard_theme';
-const BG = { light: '#12304A', dark: '#040A06' }; // wie --hero
+const BG = { light: '#5699DA', dark: '#0A1221' }; // wie --hero
 const media = () => window.matchMedia('(prefers-color-scheme: dark)');
 
 const readPref = (): ThemePref => {
@@ -25,7 +25,7 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 /**
- * Erscheinungsbild: Automatisch (folgt dem iPhone), Hell oder Dunkel (Neon).
+ * Erscheinungsbild: Automatisch (folgt dem iPhone), Hell oder Dunkel.
  * Die Wahl liegt nur auf diesem Gerät; index.html setzt sie schon vor dem ersten Rendern.
  */
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

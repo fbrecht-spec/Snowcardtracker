@@ -53,17 +53,6 @@ export const StatsSections: React.FC<StatsSectionsProps> = ({ app, onShowRecap, 
     <>
       <h2 className="text-[22px] font-bold px-1 -mb-4">Statistik</h2>
 
-      <button
-        onClick={onShowRecap}
-        className="w-full rounded-[20px] p-4 flex items-center gap-3 text-left text-hero-label bg-hero dark:ring-1 dark:ring-separator active:scale-[0.98] transition-transform"
-      >
-        <span className="w-10 h-10 rounded-full bg-trail text-hero flex items-center justify-center"><Sparkles size={20} /></span>
-        <span className="flex-1">
-          <span className="block text-[17px] font-semibold">Saison-Rückblick</span>
-          <span className="block text-[13px] text-hero-secondary">Dein Winter auf einen Blick</span>
-        </span>
-      </button>
-
       {seasonDays.length > 0 && (
         <>
           <Card title="Amortisation" trailing={<span className="text-[13px] text-secondary">Antippen für Details</span>}>
@@ -105,6 +94,17 @@ export const StatsSections: React.FC<StatsSectionsProps> = ({ app, onShowRecap, 
         </div>
         <AwardsGrid awards={awards} />
       </section>
+
+      <button
+        onClick={onShowRecap}
+        className="w-full rounded-[20px] p-4 flex items-center gap-3 text-left text-hero-label bg-hero dark:ring-1 dark:ring-separator active:scale-[0.98] transition-transform"
+      >
+        <span className="w-10 h-10 rounded-full bg-trail text-on-trail flex items-center justify-center"><Sparkles size={20} /></span>
+        <span className="flex-1">
+          <span className="block text-[17px] font-semibold">Saison-Rückblick</span>
+          <span className="block text-[13px] text-hero-secondary">Dein Winter auf einen Blick</span>
+        </span>
+      </button>
     </>
   );
 };

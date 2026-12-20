@@ -97,7 +97,7 @@ export const ResortSheet: React.FC<ResortSheetProps> = ({ open, resort, app, wea
           ))}
           <ListRow
             title="Prompt kopieren"
-            leading={<IconBadge icon={Copy} className="bg-[#8E8E93]" />}
+            leading={<IconBadge icon={Copy} className="bg-[#9BA3A8]" />}
             onClick={async () => notify?.((await copyText(hutPrompt(resort.name))) ? 'Prompt kopiert' : 'Kopieren nicht möglich')}
           />
         </ListGroup>

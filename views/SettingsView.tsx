@@ -62,7 +62,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ app, notify }) => {
           value={theme.pref}
           onChange={theme.setPref}
         />
-        <p className="px-4 pt-1.5 text-[13px] leading-snug text-secondary">Dunkel ist der Neon-Modus. Schnell umschalten geht auch oben links mit Sonne/Mond. „Automatisch“ folgt dem iPhone.</p>
+        <p className="px-4 pt-1.5 text-[13px] leading-snug text-secondary">Schnell umschalten geht auch oben links mit Sonne/Mond. „Automatisch“ folgt dem iPhone.</p>
       </section>
 
       <ListGroup header="Snowcard-Tarif" footer="Der gewählte Tarif ist die Grundlage für Break-even und Ersparnis. Preise sind antippbar.">
@@ -112,7 +112,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ app, notify }) => {
         <ListRow title="Backup importieren" leading={<IconBadge icon={Upload} className="bg-success" />} chevron onClick={() => importInputRef.current?.click()} />
         <ListRow
           title="Speicher"
-          leading={<IconBadge icon={HardDrive} className="bg-[#8E8E93]" />}
+          leading={<IconBadge icon={HardDrive} className="bg-[#9BA3A8]" />}
           value={persisted === null ? 'unbekannt' : persisted ? 'dauerhaft' : 'nicht garantiert'}
         />
       </ListGroup>

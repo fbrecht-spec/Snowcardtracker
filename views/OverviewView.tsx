@@ -1,11 +1,9 @@
 import React from 'react';
 import { CalendarDays, CloudSnow, Euro, Gift, HardDriveDownload, Plus, TrendingDown, TriangleAlert } from 'lucide-react';
 import { Page, NavButton } from '../components/ui/Page';
-import { ListGroup, ListRow } from '../components/ui/List';
 import { AnimatedNumber } from '../components/ui/Controls';
 import { EmptyState } from '../components/ui/Feedback';
 import { MountainProgress } from '../components/MountainPanorama';
-import { DayRow } from '../components/DayRow';
 import { SkiDay } from '../types';
 import { TIER_INFO } from '../constants';
 import { Snowcard } from '../lib/useSnowcard';
@@ -24,19 +22,17 @@ interface OverviewViewProps {
   app: Snowcard;
   onAddDay: () => void;
   onEditDay: (day: SkiDay) => void;
-  onShowLogbook: () => void;
   onBackup: () => void;
   onShowRecap: () => void;
 }
 
-export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEditDay, onShowLogbook, onBackup, onShowRecap }) => {
+export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEditDay, onBackup, onShowRecap }) => {
   const { seasonStats: s, seasonDays, otherSeasons, currentSeasonLabel, state } = app;
   const daysLeft = estimateDaysToBreakEven(s, state.settings.resorts);
   const hasData = state.skiDays.length + state.archivedSeasons.length > 0;
   const backupAge = daysSinceBackup(state.lastBackupAt);
   const backupDue = hasData && (backupAge === undefined || backupAge >= BACKUP_REMINDER_DAYS);
   const fastestDay = computeSeasonBests(seasonDays).topSpeed;
-  const recent = [...seasonDays].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   const tiles = [
     { label: 'Skitage', value: s.daysCount, format: int, icon: CalendarDays, color: 'text-accent' },
@@ -57,7 +53,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEdi
             <AnimatedNumber
               value={Math.abs(s.net)}
               format={s.isProfitable ? n => `+${euro(n)}` : euro}
-              className="block text-[56px] leading-[1.05] font-bold tracking-[-0.03em] dark:[text-shadow:0_0_18px_rgb(var(--label)/0.45)]"
+              className="block text-[56px] leading-[1.05] font-bold tracking-[-0.03em]"
             />
             <div className="text-[15px] text-hero-secondary mt-1">
               {s.isProfitable
@@ -119,21 +115,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEdi
 
       <TopSpeedTile day={fastestDay} resortNameOf={app.resortNameOf} onOpenDay={onEditDay} />
 
-      {recent.length > 0 ? (
-        <ListGroup header="Letzte Skitage">
-          {recent.map(day => (
-            <div key={day.id} className="group">
-              <DayRow
-                day={day}
-                resortName={app.resortNameOf(day)}
-                glacier={state.settings.resorts.find(r => r.id === day.resortId)?.glacier}
-                onClick={() => onEditDay(day)}
-              />
-            </div>
-          ))}
-          {seasonDays.length > recent.length && <ListRow title={`Alle ${seasonDays.length} Skitage`} accent chevron onClick={onShowLogbook} />}
-        </ListGroup>
-      ) : (
+      {seasonDays.length === 0 && (
         <EmptyState
           icon={CloudSnow}
           title="Noch keine Skitage"

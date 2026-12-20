@@ -58,8 +58,8 @@ export const MountainProgress: React.FC<{ progress: number }> = ({ progress }) =
         style={{ opacity: climbed > 0 ? 1 : 0 }}
       />
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.4 }}>
-        <circle cx={Math.max(x, 8)} cy={y} r={7} className="fill-trail stroke-hero" strokeWidth={3} />
-        <text x={nearStart ? 16 : x - 10} y={y - (nearStart ? 34 : 14)} textAnchor={nearStart ? 'start' : 'end'} className="fill-trail text-[20px] font-bold tabular-nums">
+        <circle cx={Math.max(x, 8)} cy={y} r={7} className="fill-trail stroke-white" strokeWidth={3} />
+        <text x={nearStart ? 16 : x - 10} y={y - (nearStart ? 34 : 14)} textAnchor={nearStart ? 'start' : 'end'} className="fill-hero-label text-[20px] font-bold tabular-nums">
           {percent} %
         </text>
       </motion.g>

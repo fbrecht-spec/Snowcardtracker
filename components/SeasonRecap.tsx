@@ -40,10 +40,10 @@ export const SeasonRecap: React.FC<SeasonRecapProps> = ({ open, data, onClose, o
   };
 
   const tiles = [
-    { icon: CalendarDays, value: String(stats.daysCount), label: 'Skitage', tint: 'text-cyan-200' },
-    { icon: Gift, value: String(stats.freeDays), label: 'Gratis-Tage', tint: 'text-orange-200' },
-    { icon: TrendingUp, value: formatEuro(stats.totalValue), label: 'Gesamtwert', tint: 'text-emerald-200' },
-    { icon: Zap, value: formatEuro(Math.max(0, stats.net)), label: 'Ersparnis', tint: 'text-yellow-200' },
+    { icon: CalendarDays, value: String(stats.daysCount), label: 'Skitage', tint: 'text-[#96BDE7]' },
+    { icon: Gift, value: String(stats.freeDays), label: 'Gratis-Tage', tint: 'text-[#FF80CB]' },
+    { icon: TrendingUp, value: formatEuro(stats.totalValue), label: 'Gesamtwert', tint: 'text-[#75E6DA]' },
+    { icon: Zap, value: formatEuro(Math.max(0, stats.net)), label: 'Ersparnis', tint: 'text-[#C0D5EF]' },
   ];
 
   const highlights = [
@@ -56,7 +56,7 @@ export const SeasonRecap: React.FC<SeasonRecapProps> = ({ open, data, onClose, o
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[100] overflow-y-auto bg-gradient-to-b from-[#0B2236] via-[#12304A] to-[#2A5676] text-white"
+          className="fixed inset-0 z-[100] overflow-y-auto bg-gradient-to-b from-[#0A1221] via-[#1C3D63] to-[#2A7076] text-white"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -113,7 +113,7 @@ export const SeasonRecap: React.FC<SeasonRecapProps> = ({ open, data, onClose, o
               <button
                 onClick={share}
                 disabled={!image}
-                className="w-full h-[52px] rounded-full bg-white text-[#12304A] text-[17px] font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform disabled:opacity-70"
+                className="w-full h-[52px] rounded-full bg-white text-[#162436] text-[17px] font-semibold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform disabled:opacity-70"
               >
                 {image ? <Share size={20} /> : <Loader2 size={20} className="animate-spin" />}
                 Als Bild teilen

@@ -2,86 +2,111 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Farben (RGB-Kanäle), hell: Nachtblau, Schnee und Abendsonne */
+/* Farben (RGB-Kanäle), hell: Eisblau, Türkis und Schiefergrau, Fuchsia als Signalfarbe */
 :root {
-  --bg: 238 243 247;
+  --bg: 237 243 250;
   --card: 255 255 255;
   --bar: 255 255 255;
-  --fill: 82 104 122;
-  --label: 16 38 59;
-  --secondary: 82 104 122;
-  --tertiary: 154 172 186;
-  --separator: 205 216 225;
-  --accent: 27 98 153;
-  --success: 25 122 72;
-  --warning: 176 88 0;
-  --danger: 200 45 45;
-  --indigo: 84 82 170;
-  --teal: 17 120 140;
-  --on-accent: 255 255 255;
+  --fill: 140 145 154;
+  --label: 22 36 54;
+  --secondary: 88 95 106;
+  --tertiary: 155 163 168;
+  --separator: 194 201 204;
+  --accent: 86 153 218;
+  --success: 94 188 178;
+  --warning: 250 73 176;
+  --danger: 250 73 176;
+  --indigo: 140 145 154;
+  --teal: 117 230 218;
+  /* Dieselben Farbtöne dunkler, damit Text und Symbole auf Weiß lesbar bleiben */
+  --accent-text: 32 98 162;
+  --success-text: 26 115 106;
+  --warning-text: 184 18 122;
+  --danger-text: 184 18 122;
+  --indigo-text: 88 95 106;
+  --teal-text: 20 120 124;
+  --on-accent: 22 36 54;
   --thumb: 255 255 255;
-  /* Bergpanorama im Seitenkopf */
-  --hero: 18 48 74;
-  --hero-label: 255 255 255;
-  --hero-secondary: 185 207 224;
-  --ridge: 42 86 118;
-  --trail: 255 180 84;
-  --sun: 176 88 0;
+  /* Bergpanorama im Seitenkopf: Himmel von oben (hero) zum Horizont */
+  --hero: 86 153 218;
+  --horizon: 192 213 239;
+  --hero-label: 22 36 54;
+  --hero-secondary: 24 40 62;
+  --ridge: 135 176 226;
+  --trail: 250 73 176;
+  --on-trail: 22 36 54;
+  --sun: 117 230 218;
   color-scheme: light;
 }
 
-/* Dunkel = Neon-Modus. Gilt bei data-theme="dark" oder automatisch, wenn das iPhone dunkel ist
-   und nicht ausdrücklich „Hell“ gewählt wurde. */
+/* Dunkel = Polarlicht: Nachtblau mit türkisem Horizont. Gilt bei data-theme="dark" oder automatisch,
+   wenn das iPhone dunkel ist und nicht ausdrücklich „Hell“ gewählt wurde. Beide Blöcke gleich halten. */
 :root[data-theme='dark'] {
-  --bg: 0 0 0;
-  --card: 10 16 11;
-  --bar: 6 10 7;
-  --fill: 57 255 20;
-  --label: 57 255 20;
-  --secondary: 44 190 26;
-  --tertiary: 30 110 24;
-  --separator: 26 64 26;
-  --accent: 0 229 255;
-  --on-accent: 0 0 0;
-  --thumb: 26 52 28;
-  --success: 57 255 20;
-  --warning: 255 230 0;
-  --danger: 255 46 136;
-  --indigo: 178 107 255;
-  --teal: 0 255 198;
-  --hero: 4 10 6;
-  --hero-label: 57 255 20;
-  --hero-secondary: 44 190 26;
-  --ridge: 14 48 20;
-  --trail: 0 229 255;
-  --sun: 178 107 255;
+  --bg: 14 24 41;
+  --card: 25 39 62;
+  --bar: 25 39 62;
+  --fill: 135 176 226;
+  --label: 232 240 250;
+  --secondary: 168 184 206;
+  --tertiary: 116 133 158;
+  --separator: 49 68 98;
+  --accent: 150 189 231;
+  --success: 117 230 218;
+  --warning: 250 73 176;
+  --danger: 250 73 176;
+  --indigo: 155 163 168;
+  --teal: 94 188 178;
+  --accent-text: 150 189 231;
+  --success-text: 117 230 218;
+  --warning-text: 255 128 203;
+  --danger-text: 255 128 203;
+  --indigo-text: 194 201 204;
+  --teal-text: 117 230 218;
+  --on-accent: 14 24 41;
+  --thumb: 66 92 132;
+  --hero: 10 18 33;
+  --horizon: 42 112 118;
+  --hero-label: 255 255 255;
+  --hero-secondary: 192 213 239;
+  --ridge: 24 48 78;
+  --trail: 250 73 176;
+  --on-trail: 14 24 41;
+  --sun: 117 230 218;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: 0 0 0;
-    --card: 10 16 11;
-    --bar: 6 10 7;
-    --fill: 57 255 20;
-    --label: 57 255 20;
-    --secondary: 44 190 26;
-    --tertiary: 30 110 24;
-    --separator: 26 64 26;
-    --accent: 0 229 255;
-    --on-accent: 0 0 0;
-    --thumb: 26 52 28;
-    --success: 57 255 20;
-    --warning: 255 230 0;
-    --danger: 255 46 136;
-    --indigo: 178 107 255;
-    --teal: 0 255 198;
-    --hero: 4 10 6;
-    --hero-label: 57 255 20;
-    --hero-secondary: 44 190 26;
-    --ridge: 14 48 20;
-    --trail: 0 229 255;
-    --sun: 178 107 255;
+    --bg: 14 24 41;
+    --card: 25 39 62;
+    --bar: 25 39 62;
+    --fill: 135 176 226;
+    --label: 232 240 250;
+    --secondary: 168 184 206;
+    --tertiary: 116 133 158;
+    --separator: 49 68 98;
+    --accent: 150 189 231;
+    --success: 117 230 218;
+    --warning: 250 73 176;
+    --danger: 250 73 176;
+    --indigo: 155 163 168;
+    --teal: 94 188 178;
+    --accent-text: 150 189 231;
+    --success-text: 117 230 218;
+    --warning-text: 255 128 203;
+    --danger-text: 255 128 203;
+    --indigo-text: 194 201 204;
+    --teal-text: 117 230 218;
+    --on-accent: 14 24 41;
+    --thumb: 66 92 132;
+    --hero: 10 18 33;
+    --horizon: 42 112 118;
+    --hero-label: 255 255 255;
+    --hero-secondary: 192 213 239;
+    --ridge: 24 48 78;
+    --trail: 250 73 176;
+    --on-trail: 14 24 41;
+    --sun: 117 230 218;
     color-scheme: dark;
   }
 }
