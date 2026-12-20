@@ -9,7 +9,9 @@ import { TIER_INFO } from '../constants';
 import { Snowcard } from '../lib/useSnowcard';
 import { computeSeasonBests, estimateDaysToBreakEven } from '../lib/stats';
 import { BACKUP_REMINDER_DAYS, daysSinceBackup } from '../lib/backup';
-import { TopSpeedTile } from '../components/TopSpeedTile';
+import { BestTile } from '../components/BestTile';
+import { SlopeTrack } from '../components/SlopeTrack';
+import { SpeedGauge } from '../components/SpeedGauge';
 import { StatsSections } from '../components/StatsSections';
 import { formatDayLong, formatEuro, shortSeasonLabel } from '../lib/format';
 
@@ -32,7 +34,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEdi
   const hasData = state.skiDays.length + state.archivedSeasons.length > 0;
   const backupAge = daysSinceBackup(state.lastBackupAt);
   const backupDue = hasData && (backupAge === undefined || backupAge >= BACKUP_REMINDER_DAYS);
-  const fastestDay = computeSeasonBests(seasonDays).topSpeed;
+  const { topSpeed: fastestDay, km: longestDay } = computeSeasonBests(seasonDays);
 
   const tiles = [
     { label: 'Skitage', value: s.daysCount, format: int, icon: CalendarDays, color: 'text-accent' },
@@ -113,7 +115,26 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEdi
         ))}
       </div>
 
-      <TopSpeedTile day={fastestDay} resortNameOf={app.resortNameOf} onOpenDay={onEditDay} />
+      <div className="space-y-3">
+        <BestTile
+          label="Höchsttempo"
+          unit="km/h"
+          value={fastestDay?.topSpeed}
+          day={fastestDay}
+          visual={<SpeedGauge value={fastestDay?.topSpeed} />}
+          resortNameOf={app.resortNameOf}
+          onOpenDay={onEditDay}
+        />
+        <BestTile
+          label="Meiste Kilometer"
+          unit="km"
+          value={longestDay?.km}
+          day={longestDay}
+          visual={<SlopeTrack active={!!longestDay} />}
+          resortNameOf={app.resortNameOf}
+          onOpenDay={onEditDay}
+        />
+      </div>
 
       {seasonDays.length === 0 && (
         <EmptyState
@@ -124,7 +145,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEdi
         />
       )}
 
-      <StatsSections app={app} onShowRecap={onShowRecap} onOpenDay={onEditDay} />
+      <StatsSections app={app} onShowRecap={onShowRecap} />
     </Page>
   );
 };

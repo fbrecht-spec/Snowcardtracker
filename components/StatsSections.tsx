@@ -4,22 +4,19 @@ import { Card } from './ui/Feedback';
 import { BreakEvenChart, MonthlyChart, RankingBars, SeasonComparison, SeasonSummary } from './Charts';
 import { AwardsGrid } from './AwardsGrid';
 import { CompanionsCard, ConditionsCard } from './DayInsights';
-import { SeasonBestsCard } from './SeasonBestsCard';
 import { SeasonTotalsCard } from './SeasonTotalsCard';
 import { SeasonCalendar } from './SeasonCalendar';
 import { Snowcard } from '../lib/useSnowcard';
-import { SkiDay } from '../types';
 import { computeAwards, computeSeasonStats } from '../lib/stats';
 import { shortSeasonLabel } from '../lib/format';
 
 interface StatsSectionsProps {
   app: Snowcard;
   onShowRecap: () => void;
-  onOpenDay: (day: SkiDay) => void;
 }
 
 /** Statistik der Saison als Abschnitt unter der Übersicht. */
-export const StatsSections: React.FC<StatsSectionsProps> = ({ app, onShowRecap, onOpenDay }) => {
+export const StatsSections: React.FC<StatsSectionsProps> = ({ app, onShowRecap }) => {
   const { seasonDays, seasonStats, state, currentSeasonLabel } = app;
 
   const ranking = useMemo(() => {
@@ -30,9 +27,9 @@ export const StatsSections: React.FC<StatsSectionsProps> = ({ app, onShowRecap, 
       .slice(0, 6)
       .map(([id, value]) => {
         const day = seasonDays.find(d => d.resortId === id)!;
-        return { label: app.resortNameOf(day), value, highlight: state.settings.resorts.find(r => r.id === id)?.glacier };
+        return { label: app.resortNameOf(day), value };
       });
-  }, [seasonDays, state.settings.resorts, app]);
+  }, [seasonDays, app]);
 
   const seasons: SeasonSummary[] = useMemo(
     () => [
@@ -60,8 +57,6 @@ export const StatsSections: React.FC<StatsSectionsProps> = ({ app, onShowRecap, 
           </Card>
 
           <SeasonTotalsCard days={seasonDays} />
-
-          <SeasonBestsCard days={seasonDays} resortNameOf={app.resortNameOf} onOpenDay={onOpenDay} />
 
           <Card title="Saisonkalender">
             <SeasonCalendar days={seasonDays} seasonLabel={currentSeasonLabel} resortNameOf={app.resortNameOf} />

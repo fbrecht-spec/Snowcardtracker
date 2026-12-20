@@ -132,8 +132,11 @@ export const MonthlyChart: React.FC<{ days: SkiDay[] }> = ({ days }) => {
   );
 };
 
-/** Horizontale Balken, z. B. Lieblingsgebiete. */
-export const RankingBars: React.FC<{ items: { label: string; value: number; highlight?: boolean }[]; unit?: string }> = ({ items, unit = '' }) => {
+// Palettenfarben nach Rang, in Hell und Dunkel gleich; ab Platz 6 Schiefergrau
+const RANK_COLORS = ['#FA49B0', '#5699DA', '#75E6DA', '#87B0E2', '#5EBCB2', '#8C919A'];
+
+/** Horizontale Balken in wechselnden Farben, z. B. Lieblingsgebiete. */
+export const RankingBars: React.FC<{ items: { label: string; value: number }[]; unit?: string }> = ({ items, unit = '' }) => {
   const max = Math.max(1, ...items.map(i => i.value));
   return (
     <div className="space-y-3">
@@ -143,9 +146,10 @@ export const RankingBars: React.FC<{ items: { label: string; value: number; high
             <span className="truncate pr-3">{item.label}</span>
             <span className="text-secondary tabular-nums shrink-0">{item.value}{unit}</span>
           </div>
-          <div className="h-2 rounded-full bg-fill/[0.12] dark:bg-fill/[0.24] overflow-hidden">
+          <div className="h-3 rounded-full bg-fill/[0.12] dark:bg-fill/[0.24] overflow-hidden">
             <motion.div
-              className={`h-full rounded-full ${item.highlight ? 'bg-teal' : 'bg-accent'}`}
+              className="h-full rounded-full"
+              style={{ backgroundColor: RANK_COLORS[Math.min(i, RANK_COLORS.length - 1)] }}
               initial={{ width: 0 }}
               animate={{ width: `${(item.value / max) * 100}%` }}
               transition={{ type: 'spring', damping: 24, stiffness: 140, delay: i * 0.05 }}
