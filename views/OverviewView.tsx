@@ -7,7 +7,7 @@ import { MountainProgress } from '../components/MountainPanorama';
 import { SkiDay } from '../types';
 import { TIER_INFO } from '../constants';
 import { Snowcard } from '../lib/useSnowcard';
-import { computeSeasonBests, estimateDaysToBreakEven } from '../lib/stats';
+import { computeSeasonBests, computeSeasonTotals, estimateDaysToBreakEven } from '../lib/stats';
 import { BACKUP_REMINDER_DAYS, daysSinceBackup } from '../lib/backup';
 import { BestTile } from '../components/BestTile';
 import { SlopeTrack } from '../components/SlopeTrack';
@@ -35,9 +35,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ app, onAddDay, onEdi
   const backupAge = daysSinceBackup(state.lastBackupAt);
   const backupDue = hasData && (backupAge === undefined || backupAge >= BACKUP_REMINDER_DAYS);
   const { topSpeed: fastestDay, km: longestDay } = computeSeasonBests(seasonDays);
+  const { ski, snowboard } = computeSeasonTotals(seasonDays);
 
   const tiles = [
-    { label: 'Skitage', value: s.daysCount, format: int, icon: CalendarDays, color: 'text-accent' },
+    { label: 'Skitage', value: s.daysCount, format: int, icon: CalendarDays, color: 'text-accent', hint: `${ski} Ski · ${snowboard} Snowboard` },
     { label: 'Ø pro Skitag', value: s.avgCostPerDay, format: euro1, icon: TrendingDown, color: 'text-indigo', hint: 'Snowcard ÷ Tage' },
     { label: 'Gratis-Tage', value: s.freeDays, format: int, icon: Gift, color: 'text-warning', hint: 'nach Break-even' },
     { label: 'Gesamtwert', value: s.totalValue, format: euro, icon: Euro, color: 'text-success', hint: 'Summe Tageskarten' },
